@@ -1,0 +1,2679 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RUTA REAL — La Granja, Segovia &amp; El Escorial</title>
+
+    <!-- Favicon & Apple Touch Icon (SVG Corona / Arco Real) -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23183A2C'/%3E%3Cpath d='M14 44h36v4H14zm4-4 4-18 10 9 10-9 4 18H18z' fill='%23D4AF37'/%3E%3Ccircle cx='22' cy='18' r='3' fill='%23F7F2E7'/%3E%3Ccircle cx='32' cy='14' r='3.5' fill='%23F7F2E7'/%3E%3Ccircle cx='42' cy='18' r='3' fill='%23F7F2E7'/%3E%3C/svg%3E">
+    <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='40' fill='%23183A2C'/%3E%3Cpath d='M38 124h104v12H38zm12-12 12-52 28 26 28-26 12 52H50z' fill='%23D4AF37'/%3E%3Ccircle cx='62' cy='50' r='8' fill='%23F7F2E7'/%3E%3Ccircle cx='90' cy='38' r='10' fill='%23F7F2E7'/%3E%3Ccircle cx='118' cy='50' r='8' fill='%23F7F2E7'/%3E%3C/svg%3E">
+    <meta name="theme-color" content="#183A2C">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts: Cinzel (Señorial), Cormorant Garamond (Literaria), Plus Jakarta Sans (Legible), JetBrains Mono (Datos) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        /* ==========================================================================
+           PALETA SEÑORIAL CASTELLANA & TOKENS DE DISEÑO
+           ========================================================================== */
+        :root {
+            --royal-cypress: #183A2C;
+            --royal-cypress-dark: #10281E;
+            --royal-gold: #B68B3A;
+            --royal-gold-light: #D9B464;
+            --royal-burgundy: #7D2E28;
+            --stone-ink: #1B1F1D;
+            --parchment-bg: #F2ECE1;
+            --ivory-card: rgba(253, 250, 244, 0.96);
+            --hairline: rgba(24, 58, 44, 0.14);
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--parchment-bg);
+            color: var(--stone-ink);
+            overflow-x: clip;
+        }
+
+        .font-royal {
+            font-family: 'Cinzel', Georgia, serif;
+            letter-spacing: 0.04em;
+            line-height: 1.02;
+        }
+
+        .font-editorial {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+        }
+
+        .font-mono-data {
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        /* Textura fina de piedra caliza y papel pergamino */
+        .parchment-canvas {
+            background-color: #EFE8DC;
+            background-image:
+                radial-gradient(rgba(24, 58, 44, 0.045) 1px, transparent 0),
+                radial-gradient(rgba(182, 139, 58, 0.05) 1px, transparent 0);
+            background-size: 28px 28px;
+            background-position: 0 0, 14px 14px;
+        }
+
+        /* Tarjetas señoriales con relieve elegante */
+        .royal-card {
+            background-color: var(--ivory-card);
+            border: 1px solid var(--hairline);
+            box-shadow: 0 10px 30px -18px rgba(24, 58, 44, 0.16);
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+                        box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+                        border-color 0.3s ease;
+        }
+        .royal-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 24px 46px -18px rgba(24, 58, 44, 0.22);
+            border-color: rgba(182, 139, 58, 0.55);
+        }
+
+        /* ==========================================================================
+           BARRA DE PROGRESO Y BANNER PARALLAX DEL ALCÁZAR
+           ========================================================================== */
+        #scroll-progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 3.5px;
+            width: 0%;
+            background: linear-gradient(90deg, #183A2C 0%, #B68B3A 55%, #7D2E28 100%);
+            z-index: 120;
+            transition: width 0.08s ease-out;
+        }
+
+        .parallax-banner {
+            background-image:
+                linear-gradient(135deg, rgba(16, 40, 30, 0.86) 0%, rgba(27, 31, 29, 0.68) 50%, rgba(125, 46, 40, 0.78) 100%),
+                url('https://commons.wikimedia.org/wiki/Special:FilePath/Alcazar_de_Segovia_02.jpg?width=1600');
+            background-attachment: fixed;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: cover;
+        }
+
+        @media (max-width: 768px) {
+            .parallax-banner {
+                background-attachment: scroll;
+            }
+        }
+
+        /* ==========================================================================
+           ANIMACIONES Y REVEAL
+           ========================================================================== */
+        .reveal {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+                        transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .reveal.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        @keyframes pulseGold {
+            0% { transform: scale(1); opacity: 0.75; }
+            100% { transform: scale(2.15); opacity: 0; }
+        }
+        .pulse-dot::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 9999px;
+            background: #B68B3A;
+            animation: pulseGold 2.4s cubic-bezier(0.2, 0.8, 0.4, 1) infinite;
+        }
+
+        @keyframes fadeUpIn {
+            from {
+                opacity: 0;
+                transform: translateY(18px) scale(0.985);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+        .animate-stagger {
+            animation: fadeUpIn 0.48s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+            opacity: 0;
+        }
+
+        /* Zoom cinematográfico lento para la fotografía de portada */
+        @keyframes heroKenBurns {
+            0% { transform: scale(1.03); }
+            100% { transform: scale(1.11); }
+        }
+        .hero-bg-zoom {
+            animation: heroKenBurns 22s ease-in-out infinite alternate;
+        }
+
+        /* ==========================================================================
+           COMPONENTES INTERACTIVOS (TABS, LÍNEA REAL, PERGAMINO, LIGHTBOX)
+           ========================================================================== */
+        .tab-btn.active {
+            background-color: var(--royal-cypress);
+            color: #FDFBF7;
+            border-color: var(--royal-cypress);
+            box-shadow: 0 12px 28px -8px rgba(24, 58, 44, 0.45);
+        }
+
+        .spot-filter-btn.active {
+            background-color: var(--royal-cypress);
+            color: #FDFBF7;
+            border-color: var(--royal-cypress);
+        }
+
+        /* Línea vertical dorada del itinerario */
+        .royal-timeline::before {
+            content: '';
+            position: absolute;
+            top: 24px;
+            bottom: 24px;
+            left: 19px;
+            width: 3px;
+            background: linear-gradient(180deg, #B68B3A 0%, #183A2C 55%, rgba(24, 58, 44, 0.22) 100%);
+            border-radius: 999px;
+        }
+
+        /* Parada completada */
+        .stop-completed {
+            opacity: 0.72;
+            background-color: #EFEAE0;
+        }
+        .stop-completed .stop-title {
+            text-decoration: line-through;
+            text-decoration-color: rgba(182, 139, 58, 0.75);
+            text-decoration-thickness: 2px;
+        }
+
+        /* Carta sellada con lacre de Ana */
+        .royal-letter {
+            position: relative;
+            background: linear-gradient(145deg, #FDFBF7 0%, #F5EFE2 100%);
+            border: 2px solid #B68B3A;
+            box-shadow: 8px 8px 0px #183A2C;
+            transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease;
+        }
+        .royal-letter:hover {
+            transform: translate(-2px, -3px);
+            box-shadow: 11px 11px 0px #7D2E28;
+        }
+
+        /* Ornamento divisor dorado */
+        .gold-divider {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+        }
+        .gold-divider::before,
+        .gold-divider::after {
+            content: '';
+            height: 1px;
+            width: 48px;
+            background: linear-gradient(90deg, transparent, #D9B464, transparent);
+        }
+
+        /* Galería Acordeón Señorial (Horizontal en escritorio, vertical en móvil) */
+        .spots-accordion {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+        .accordion-panel {
+            position: relative;
+            height: 86px;
+            border-radius: 1.5rem;
+            overflow: hidden;
+            border: 1px solid rgba(24, 58, 44, 0.25);
+            background-color: #12261C;
+            cursor: pointer;
+            transition: height 0.58s cubic-bezier(0.22, 1, 0.36, 1),
+                        flex 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+                        border-color 0.35s ease,
+                        box-shadow 0.35s ease;
+        }
+        .accordion-panel.is-active {
+            height: auto;
+            min-height: 430px;
+            border-color: rgba(217, 180, 100, 0.85);
+            box-shadow: 0 26px 50px -18px rgba(16, 40, 30, 0.45);
+            cursor: default;
+        }
+        .accordion-panel .collapsed-bg-img {
+            transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+            transform: scale(1.06);
+        }
+        .accordion-panel:hover:not(.is-active) .collapsed-bg-img {
+            transform: scale(1.12);
+        }
+        .accordion-panel .collapsed-scrim {
+            background-color: rgba(15, 31, 23, 0.82);
+            transition: background-color 0.3s ease;
+        }
+        .accordion-panel:hover:not(.is-active) .collapsed-scrim {
+            background-color: rgba(15, 31, 23, 0.70);
+        }
+        .accordion-panel .panel-collapsed-ui {
+            display: flex;
+            opacity: 1;
+            transition: opacity 0.2s ease;
+        }
+        .accordion-panel.is-active .panel-collapsed-ui {
+            display: none;
+            opacity: 0;
+            pointer-events: none;
+        }
+        .accordion-panel .panel-expanded-ui {
+            display: none;
+            opacity: 0;
+            animation: fadeUpIn 0.38s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+        .accordion-panel.is-active .panel-expanded-ui {
+            display: flex;
+            opacity: 1;
+        }
+
+        @media (min-width: 768px) {
+            .spots-accordion {
+                flex-direction: row;
+                height: 500px;
+                gap: 0.85rem;
+            }
+            .accordion-panel {
+                height: 100%;
+                flex: 1 1 0%;
+                min-width: 74px;
+            }
+            .accordion-panel:hover:not(.is-active) {
+                flex: 1.25 1 0%;
+                border-color: rgba(217, 180, 100, 0.6);
+            }
+            .accordion-panel.is-active {
+                height: 100%;
+                min-height: 0;
+                flex: 5 1 0%;
+            }
+            .accordion-vertical-title {
+                writing-mode: vertical-rl;
+                transform: rotate(180deg);
+            }
+        }
+
+        /* Lightbox modal */
+        #lightbox {
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            transition: opacity 0.28s ease;
+        }
+        #lightbox-img {
+            transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        #lightbox.active #lightbox-img {
+            transform: scale(1);
+        }
+        #lightbox:not(.active) #lightbox-img {
+            transform: scale(0.93);
+        }
+
+        /* Scrollbars personalizados */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #EFE8DC;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #183A2C;
+            border-radius: 4px;
+        }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .pulse-dot::after, .animate-stagger, .hero-bg-zoom {
+                animation: none !important;
+            }
+            .reveal, .animate-stagger {
+                opacity: 1 !important;
+                transform: none !important;
+            }
+        }
+    </style>
+
+    <!-- ===== ESTILOS ENTRADILLA NAVIDEÑA CON NIEVE INTERACTIVA ===== -->
+    <style>
+        html.xmas-splash-dismissed #xmasSplashGate { display: none !important; }
+        body.xmas-splash-open { overflow: hidden; }
+
+        .xmas-splash {
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 28px 22px;
+            overflow: hidden;
+            background: radial-gradient(ellipse at 50% 28%, #1C2D47 0%, #101B2E 52%, #070C15 100%);
+            color: #FAF4E8;
+            opacity: 1;
+            transform: scale(1);
+            filter: blur(0);
+            transition:
+                opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+                transform 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+                filter 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+            will-change: opacity, transform, filter;
+        }
+        .xmas-splash.is-opening {
+            opacity: 0;
+            transform: scale(1.06);
+            filter: blur(6px);
+            pointer-events: none;
+        }
+        .xmas-snow-canvas {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            display: block;
+            pointer-events: none;
+        }
+        .xmas-warm-glow {
+            position: absolute;
+            width: min(680px, 110vw);
+            height: min(680px, 110vw);
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(232, 193, 112, 0.16) 0%, rgba(185, 58, 64, 0.06) 42%, transparent 70%);
+            pointer-events: none;
+            animation: xmasGlowBreathe 6s ease-in-out infinite;
+        }
+        @keyframes xmasGlowBreathe {
+            0%, 100% { transform: scale(1); opacity: 0.85; }
+            50% { transform: scale(1.08); opacity: 1; }
+        }
+        .xmas-splash-frame {
+            position: relative;
+            z-index: 2;
+            width: 100%;
+            max-width: 640px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            gap: clamp(16px, 3vw, 24px);
+            animation: xmasEntrance 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+        }
+        @keyframes xmasEntrance {
+            from { opacity: 0; transform: translateY(18px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .xmas-star-emblem {
+            display: flex;
+            filter: drop-shadow(0 0 14px rgba(232, 193, 112, 0.65));
+            animation: xmasStarTwinkle 3.8s ease-in-out infinite;
+        }
+        @keyframes xmasStarTwinkle {
+            0%, 100% { transform: scale(1); opacity: 0.92; }
+            50% { transform: scale(1.1); opacity: 1; }
+        }
+        .xmas-subgreeting {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            font-size: 0.82rem;
+            font-weight: 700;
+            letter-spacing: 0.24em;
+            text-transform: uppercase;
+            color: #E8C170;
+        }
+        .xmas-message {
+            font-family: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+            font-weight: 600;
+            font-size: clamp(2rem, 5.4vw, 3.35rem);
+            line-height: 1.14;
+            letter-spacing: -0.01em;
+            color: #FFFDF8;
+            margin: 0;
+            max-width: 19ch;
+            text-shadow: 0 6px 28px rgba(0, 0, 0, 0.4);
+        }
+        .xmas-subcopy {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-style: italic;
+            font-weight: 500;
+            font-size: clamp(1.18rem, 2.4vw, 1.5rem);
+            line-height: 1.4;
+            color: rgba(250, 244, 232, 0.84);
+            margin: -4px 0 6px;
+            max-width: 34ch;
+        }
+        .xmas-seal-wrap {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin-top: 6px;
+        }
+        .xmas-seal-halo {
+            position: absolute;
+            inset: -14px;
+            border-radius: 50%;
+            border: 1px solid rgba(232, 193, 112, 0.42);
+            pointer-events: none;
+            animation: xmasHaloPulse 2.8s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+        }
+        @keyframes xmasHaloPulse {
+            0% { transform: scale(0.92); opacity: 0.7; }
+            70%, 100% { transform: scale(1.26); opacity: 0; }
+        }
+        .xmas-seal-btn {
+            position: relative;
+            appearance: none;
+            border: none;
+            background: radial-gradient(circle at 32% 26%, #C1333B 0%, #8E1B24 58%, #5D0E16 100%);
+            width: 102px;
+            height: 102px;
+            border-radius: 50%;
+            padding: 9px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow:
+                0 18px 42px rgba(0, 0, 0, 0.48),
+                0 0 28px rgba(232, 193, 112, 0.22),
+                inset 0 2px 6px rgba(255, 224, 172, 0.36),
+                inset 0 -4px 10px rgba(45, 5, 10, 0.55);
+            transition: transform 0.28s cubic-bezier(0.22, 1.25, 0.36, 1), box-shadow 0.28s ease;
+        }
+        .xmas-seal-btn:hover {
+            transform: scale(1.09);
+            box-shadow:
+                0 22px 48px rgba(0, 0, 0, 0.55),
+                0 0 42px rgba(232, 193, 112, 0.4),
+                inset 0 2px 8px rgba(255, 232, 186, 0.45);
+        }
+        .xmas-seal-btn:active { transform: scale(0.95); }
+        .xmas-seal-btn:focus-visible { outline: 3px solid #E8C170; outline-offset: 6px; }
+        .xmas-splash.is-opening .xmas-seal-btn { transform: scale(1.22); }
+        .xmas-seal-ring {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            border: 1.5px solid rgba(232, 193, 112, 0.72);
+            box-shadow: inset 0 0 0 3px rgba(93, 14, 22, 0.45);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        @media (max-width: 560px) {
+            .xmas-seal-btn { width: 94px; height: 94px; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .xmas-splash, .xmas-splash.is-opening {
+                transition: opacity 0.18s ease;
+                transform: none !important;
+                filter: none !important;
+            }
+            .xmas-warm-glow, .xmas-splash-frame, .xmas-star-emblem, .xmas-seal-halo {
+                animation: none !important;
+            }
+        }
+    </style>
+    <script>
+        try {
+            if (sessionStorage.getItem('xmas_splash_opened_v1') === '1') {
+                document.documentElement.classList.add('xmas-splash-dismissed');
+            }
+        } catch (_) {}
+    </script>
+</head>
+<body class="parchment-canvas antialiased selection:bg-[#183A2C] selection:text-[#FDFBF7] pb-24 md:pb-0">
+
+    <!-- ===== ENTRADILLA NAVIDEÑA CON NIEVE INTERACTIVA ===== -->
+    <div id="xmasSplashGate" class="xmas-splash" role="dialog" aria-modal="true" aria-labelledby="xmasSplashTitle">
+        <canvas id="xmasSnowCanvas" class="xmas-snow-canvas" aria-hidden="true"></canvas>
+        <div class="xmas-warm-glow" aria-hidden="true"></div>
+
+        <div class="xmas-splash-frame">
+            <div class="xmas-star-emblem" aria-hidden="true">
+                <svg viewBox="0 0 48 48" width="34" height="34" fill="none">
+                    <path d="M24 2L27.2 20.8L46 24L27.2 27.2L24 46L20.8 27.2L2 24L20.8 20.8L24 2Z" fill="#E8C170"/>
+                </svg>
+            </div>
+
+            <!-- PERSONALIZA ESTOS 3 TEXTOS -->
+            <span class="xmas-subgreeting">Feliz Navidad, papás</span>
+            <h2 class="xmas-message" id="xmasSplashTitle">
+                Papá Noel ha dejado algo muy especial para vosotros.
+            </h2>
+            <p class="xmas-subcopy">
+                Ojalá lo disfrutéis tanto como nosotros al prepararlo.
+            </p>
+
+            <div class="xmas-seal-wrap">
+                <span class="xmas-seal-halo" aria-hidden="true"></span>
+                <button type="button" class="xmas-seal-btn" id="xmasOpenBtn" aria-label="Abrir regalo de Navidad">
+                    <span class="xmas-seal-ring" aria-hidden="true">
+                        <svg viewBox="0 0 36 36" width="34" height="34" fill="none" stroke="#F8E2A8" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="6" y="15" width="24" height="15" rx="2.5"/>
+                            <rect x="4.5" y="10.5" width="27" height="4.8" rx="1.6"/>
+                            <line x1="18" y1="10.5" x2="18" y2="30"/>
+                            <path d="M18 10.5C15.5 6.2 10.2 5.2 9.8 8.4C9.5 10.2 13 10.5 18 10.5Z"/>
+                            <path d="M18 10.5C20.5 6.2 25.8 5.2 26.2 8.4C26.5 10.2 23 10.5 18 10.5Z"/>
+                        </svg>
+                    </span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+    (() => {
+        const SPLASH_KEY = 'xmas_splash_opened_v1';
+        const splashEl = document.getElementById('xmasSplashGate');
+        const openBtn = document.getElementById('xmasOpenBtn');
+        const canvas = document.getElementById('xmasSnowCanvas');
+        if (!splashEl || !openBtn) return;
+
+        const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        try {
+            if (sessionStorage.getItem(SPLASH_KEY) === '1') {
+                splashEl.remove();
+                return;
+            }
+        } catch (_) {}
+
+        document.body.classList.add('xmas-splash-open');
+        requestAnimationFrame(() => openBtn.focus());
+
+        function playOpenChime() {
+            try {
+                const Ctx = window.AudioContext || window.webkitAudioContext;
+                if (!Ctx) return;
+                const ac = new Ctx();
+                [523.25, 659.25, 783.99, 1046.5].forEach((freq, idx) => {
+                    const osc = ac.createOscillator();
+                    const gain = ac.createGain();
+                    const t = ac.currentTime + idx * 0.055;
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(freq, t);
+                    gain.gain.setValueAtTime(0.001, t);
+                    gain.gain.linearRampToValueAtTime(0.045, t + 0.015);
+                    gain.gain.exponentialRampToValueAtTime(0.0008, t + 0.35);
+                    osc.connect(gain);
+                    gain.connect(ac.destination);
+                    osc.start(t);
+                    osc.stop(t + 0.36);
+                });
+            } catch (_) {}
+        }
+
+        let rafId = null;
+        let width = window.innerWidth;
+        let height = window.innerHeight;
+        const pointer = { x: -9999, y: -9999, vx: 0, vy: 0, active: false };
+        const flakes = [];
+        const sparkles = [];
+        const ctx = canvas ? canvas.getContext('2d') : null;
+
+        function resizeCanvas() {
+            if (!canvas || !ctx) return;
+            const dpr = Math.min(window.devicePixelRatio || 1, 2);
+            width = window.innerWidth;
+            height = window.innerHeight;
+            canvas.width = Math.round(width * dpr);
+            canvas.height = Math.round(height * dpr);
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        }
+
+        function createFlake() {
+            const layer = Math.random();
+            const isGold = Math.random() < 0.16;
+            return {
+                x: Math.random() * width,
+                y: Math.random() * height,
+                r: isGold ? (1.2 + Math.random() * 1.8) : (1.1 + layer * 3.1),
+                vy: 0.32 + layer * 0.95,
+                vx: (Math.random() - 0.5) * 0.3,
+                driftPhase: Math.random() * Math.PI * 2,
+                driftSpeed: 0.008 + Math.random() * 0.015,
+                driftAmp: 0.35 + layer * 0.65,
+                alpha: isGold ? (0.45 + Math.random() * 0.45) : (0.25 + layer * 0.65),
+                gold: isGold,
+                crystal: !isGold && layer > 0.72 && Math.random() < 0.45,
+                rot: Math.random() * Math.PI,
+                rotSpeed: (Math.random() - 0.5) * 0.012
+            };
+        }
+
+        function spawnSparkle(x, y, burst) {
+            const angle = Math.random() * Math.PI * 2;
+            const speed = burst ? (1.6 + Math.random() * 5.2) : (0.3 + Math.random() * 1.1);
+            sparkles.push({
+                x, y,
+                vx: Math.cos(angle) * speed,
+                vy: Math.sin(angle) * speed - (burst ? 0.6 : 0.2),
+                r: burst ? (1.4 + Math.random() * 2.6) : (1.0 + Math.random() * 1.6),
+                life: 1,
+                decay: burst ? (0.016 + Math.random() * 0.014) : (0.024 + Math.random() * 0.02),
+                gold: Math.random() < 0.72
+            });
+        }
+
+        function drawCrystal(c, x, y, r, rot, alpha) {
+            c.save();
+            c.translate(x, y);
+            c.rotate(rot);
+            c.strokeStyle = `rgba(255, 252, 245, ${alpha.toFixed(3)})`;
+            c.lineWidth = 1;
+            for (let i = 0; i < 6; i++) {
+                c.beginPath();
+                c.moveTo(0, 0);
+                c.lineTo(0, -r * 1.75);
+                c.stroke();
+                c.rotate(Math.PI / 3);
+            }
+            c.restore();
+        }
+
+        function renderFrame(staticOnly) {
+            if (!ctx) return;
+            ctx.clearRect(0, 0, width, height);
+            const windBias = pointer.active ? ((pointer.x / Math.max(width, 1)) - 0.5) * 0.9 : 0;
+
+            for (let i = 0; i < flakes.length; i++) {
+                const f = flakes[i];
+                if (!staticOnly) {
+                    f.driftPhase += f.driftSpeed;
+                    f.rot += f.rotSpeed;
+                    f.x += f.vx + Math.sin(f.driftPhase) * f.driftAmp + windBias * (f.r * 0.28);
+                    f.y += f.vy;
+
+                    if (pointer.active) {
+                        const dx = f.x - pointer.x;
+                        const dy = f.y - pointer.y;
+                        const distSq = dx * dx + dy * dy;
+                        if (distSq < 15625 && distSq > 1) {
+                            const dist = Math.sqrt(distSq);
+                            const force = (1 - dist / 125) * 2.4;
+                            f.x += (dx / dist) * force + pointer.vx * 0.08;
+                            f.y += (dy / dist) * force + pointer.vy * 0.06;
+                        }
+                    }
+                    if (f.y > height + 18) { f.y = -12; f.x = Math.random() * width; }
+                    if (f.x > width + 18) f.x = -12;
+                    if (f.x < -18) f.x = width + 12;
+                }
+
+                if (f.crystal) {
+                    drawCrystal(ctx, f.x, f.y, f.r, f.rot, f.alpha);
+                } else {
+                    ctx.beginPath();
+                    ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+                    ctx.fillStyle = f.gold
+                        ? `rgba(232, 193, 112, ${f.alpha.toFixed(3)})`
+                        : `rgba(255, 252, 246, ${f.alpha.toFixed(3)})`;
+                    ctx.fill();
+                }
+            }
+
+            for (let i = sparkles.length - 1; i >= 0; i--) {
+                const s = sparkles[i];
+                s.x += s.vx;
+                s.y += s.vy;
+                s.vx *= 0.98;
+                s.vy = s.vy * 0.98 + 0.03;
+                s.life -= s.decay;
+                if (s.life <= 0) { sparkles.splice(i, 1); continue; }
+                ctx.beginPath();
+                ctx.arc(s.x, s.y, s.r * s.life, 0, Math.PI * 2);
+                ctx.fillStyle = s.gold
+                    ? `rgba(244, 206, 122, ${s.life.toFixed(3)})`
+                    : `rgba(255, 253, 248, ${(s.life * 0.9).toFixed(3)})`;
+                ctx.fill();
+            }
+
+            pointer.vx *= 0.85;
+            pointer.vy *= 0.85;
+            if (!staticOnly) rafId = requestAnimationFrame(() => renderFrame(false));
+        }
+
+        function onPointerMove(e) {
+            if (pointer.active) {
+                pointer.vx = Math.max(-24, Math.min(24, e.clientX - pointer.x));
+                pointer.vy = Math.max(-24, Math.min(24, e.clientY - pointer.y));
+            }
+            pointer.x = e.clientX;
+            pointer.y = e.clientY;
+            pointer.active = true;
+            if (!reducedMotion && sparkles.length < 70 && Math.random() < 0.45) {
+                spawnSparkle(e.clientX, e.clientY, false);
+            }
+        }
+
+        if (canvas && ctx) {
+            resizeCanvas();
+            const count = width < 600 ? 64 : 105;
+            for (let i = 0; i < count; i++) flakes.push(createFlake());
+            if (reducedMotion) {
+                renderFrame(true);
+            } else {
+                window.addEventListener('resize', resizeCanvas);
+                splashEl.addEventListener('pointermove', onPointerMove, { passive: true });
+                splashEl.addEventListener('pointerdown', onPointerMove, { passive: true });
+                splashEl.addEventListener('pointerleave', () => { pointer.active = false; }, { passive: true });
+                renderFrame(false);
+            }
+        }
+
+        let closing = false;
+        function openSplash() {
+            if (closing) return;
+            closing = true;
+            try { sessionStorage.setItem(SPLASH_KEY, '1'); } catch (_) {}
+            playOpenChime();
+
+            if (!reducedMotion && canvas && ctx) {
+                const rect = openBtn.getBoundingClientRect();
+                const bx = rect.left + rect.width / 2;
+                const by = rect.top + rect.height / 2;
+                for (let i = 0; i < 42; i++) spawnSparkle(bx, by, true);
+            }
+
+            document.removeEventListener('keydown', onKeydown);
+            setTimeout(() => {
+                splashEl.classList.add('is-opening');
+                const cleanup = () => {
+                    if (!splashEl.isConnected) return;
+                    if (rafId) cancelAnimationFrame(rafId);
+                    window.removeEventListener('resize', resizeCanvas);
+                    splashEl.remove();
+                    document.documentElement.classList.add('xmas-splash-dismissed');
+                    document.body.classList.remove('xmas-splash-open');
+                };
+                splashEl.addEventListener('transitionend', (e) => {
+                    if (e.target === splashEl) cleanup();
+                }, { once: true });
+                setTimeout(cleanup, reducedMotion ? 260 : 980);
+            }, reducedMotion ? 0 : 160);
+        }
+
+        function onKeydown(e) {
+            if (e.key === 'Escape') { e.preventDefault(); openSplash(); }
+            else if (e.key === 'Tab') { e.preventDefault(); openBtn.focus(); }
+        }
+
+        openBtn.addEventListener('click', openSplash);
+        document.addEventListener('keydown', onKeydown);
+    })();
+    </script>
+    <!-- ===== FIN ENTRADILLA NAVIDEÑA ===== -->
+
+    <!-- Barra superior de progreso -->
+    <div id="scroll-progress" aria-hidden="true"></div>
+
+    <!-- ======================================================================
+         HEADER STICKY SEÑORIAL (ALTO CONTRASTE Y SIEMPRE LEGIBLE AL SCROLLEAR)
+         ====================================================================== -->
+    <nav class="sticky top-0 z-50 bg-[#FDFBF7]/95 backdrop-blur-lg border-b border-[#183A2C]/15 shadow-sm">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+            <!-- Marca señorial -->
+            <div class="flex items-center gap-3">
+                <a href="#hero" class="flex items-center gap-2.5 group shrink-0">
+                    <span class="relative w-2.5 h-2.5 rounded-full bg-[#B68B3A] inline-block pulse-dot"></span>
+                    <span class="font-royal text-lg sm:text-xl font-bold tracking-wider text-[#183A2C]">
+                        RUTA REAL<span class="text-[#B68B3A]">.</span>
+                    </span>
+                </a>
+                <span class="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#183A2C]/[0.06] border border-[#183A2C]/15 text-[10px] font-mono-data font-semibold uppercase tracking-wider text-[#183A2C]">
+                    25 — 27 · Castilla
+                </span>
+            </div>
+
+            <!-- Navegación Desktop -->
+            <div class="hidden md:flex items-center gap-6 text-[11px] font-bold uppercase tracking-[0.16em] text-neutral-700">
+                <a href="#parador" class="hover:text-[#B68B3A] transition-colors">Hoteles</a>
+                <a href="#carretera" class="hover:text-[#B68B3A] transition-colors">Carretera &amp; Parking</a>
+                <a href="#itinerario" class="hover:text-[#B68B3A] transition-colors">Itinerario</a>
+                <a href="#fotos" class="hover:text-[#B68B3A] transition-colors">Rincones</a>
+                <a href="#citas" class="hover:text-[#B68B3A] transition-colors">Letras</a>
+                <a href="#consejos" class="hover:text-[#B68B3A] transition-colors">Mesa</a>
+            </div>
+
+            <!-- CTA Hoteles + Botón menú móvil -->
+            <div class="flex items-center gap-2">
+                <a href="#parador"
+                   class="inline-flex items-center gap-1.5 bg-[#183A2C] text-[#FDFBF7] text-xs font-semibold px-3.5 sm:px-4 py-2 rounded-full hover:bg-[#7D2E28] transition-colors shadow-sm">
+                    <i data-lucide="bed-double" class="w-3.5 h-3.5 text-[#D9B464]"></i>
+                    <span>Hoteles</span>
+                </a>
+
+                <button type="button"
+                        id="mobile-menu-btn"
+                        onclick="toggleMobileMenu()"
+                        aria-label="Abrir menú de navegación"
+                        aria-expanded="false"
+                        class="md:hidden inline-flex items-center justify-center w-9 h-9 rounded-full border border-[#183A2C]/20 bg-white text-[#183A2C] hover:border-[#B68B3A] transition-colors cursor-pointer">
+                    <i data-lucide="menu" class="w-4 h-4"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Menú desplegable móvil -->
+        <div id="mobile-menu" class="hidden md:hidden border-t border-[#183A2C]/10 bg-[#FDFBF7]">
+            <div class="max-w-6xl mx-auto px-4 py-3.5 flex flex-wrap gap-2 justify-center">
+                <a href="#parador" onclick="closeMobileMenu()" class="px-3.5 py-2 rounded-full text-xs font-bold uppercase tracking-wider bg-white border border-[#183A2C]/15 text-[#183A2C]">Hoteles</a>
+                <a href="#carretera" onclick="closeMobileMenu()" class="px-3.5 py-2 rounded-full text-xs font-bold uppercase tracking-wider bg-white border border-[#183A2C]/15 text-[#183A2C]">Parking</a>
+                <a href="#itinerario" onclick="closeMobileMenu()" class="px-3.5 py-2 rounded-full text-xs font-bold uppercase tracking-wider bg-white border border-[#183A2C]/15 text-[#183A2C]">Itinerario</a>
+                <a href="#fotos" onclick="closeMobileMenu()" class="px-3.5 py-2 rounded-full text-xs font-bold uppercase tracking-wider bg-white border border-[#183A2C]/15 text-[#183A2C]">Rincones</a>
+                <a href="#citas" onclick="closeMobileMenu()" class="px-3.5 py-2 rounded-full text-xs font-bold uppercase tracking-wider bg-white border border-[#183A2C]/15 text-[#183A2C]">Letras</a>
+                <a href="#consejos" onclick="closeMobileMenu()" class="px-3.5 py-2 rounded-full text-xs font-bold uppercase tracking-wider bg-white border border-[#183A2C]/15 text-[#183A2C]">Mesa</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ======================================================================
+         HERO MONUMENTAL A PANTALLA COMPLETA (ACUEDUCTO / ALCÁZAR)
+         ====================================================================== -->
+    <header id="hero" class="relative w-full min-h-[88vh] md:min-h-[92vh] flex flex-col justify-between overflow-hidden bg-[#10281E] text-[#FDFBF7]">
+        <!-- Fotografía cinematográfica a sangre con parallax y Ken Burns -->
+        <div id="hero-bg-wrap" class="absolute inset-0 z-0 overflow-hidden will-change-transform">
+            <img id="hero-bg-img"
+                 src="https://commons.wikimedia.org/wiki/Special:FilePath/Acueducto_de_Segovia_(27179424001).jpg?width=1920"
+                 alt="Acueducto de Segovia — Portada Ruta Real"
+                 class="w-full h-full object-cover object-center hero-bg-zoom transition-opacity duration-500"
+                 onerror="this.src='https://placehold.co/1920x1080/183A2C/D9B464?text=ACUEDUCTO+DE+SEGOVIA'">
+            <!-- Velos de contraste señoriales -->
+            <div class="absolute inset-0 bg-gradient-to-b from-[#0E2219]/75 via-[#10281E]/45 to-[#0E2219]/92"></div>
+            <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_20%,rgba(10,24,18,0.65)_100%)]"></div>
+        </div>
+
+        <!-- Marco interior dorado sutil -->
+        <div class="pointer-events-none absolute inset-3 sm:inset-5 border border-[#D9B464]/30 rounded-[1.75rem] z-10"></div>
+
+        <!-- Barra superior de portada: Metadatos + Selector Acueducto / Alcázar -->
+        <div class="relative z-20 max-w-6xl w-full mx-auto px-6 sm:px-10 pt-8 sm:pt-10 flex flex-wrap items-center justify-between gap-3">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-black/35 backdrop-blur-md border border-[#D9B464]/35 text-[10px] sm:text-xs font-mono-data uppercase tracking-[0.2em] text-[#F5D076]">
+                <span class="w-1.5 h-1.5 rounded-full bg-[#D9B464]"></span>
+                <span>Del 25 al 27 · Padres de Ana</span>
+            </div>
+
+            <!-- Selector rápido de fotografía de portada -->
+            <div class="inline-flex items-center p-1 rounded-full bg-black/40 backdrop-blur-md border border-white/15 text-[11px] font-mono-data" role="group" aria-label="Elegir fotografía de portada">
+                <button type="button" id="cover-btn-acueducto" onclick="setHeroCover('acueducto')"
+                        class="px-3 py-1 rounded-full bg-[#B68B3A] text-white font-bold transition-colors cursor-pointer">
+                    Acueducto
+                </button>
+                <button type="button" id="cover-btn-alcazar" onclick="setHeroCover('alcazar')"
+                        class="px-3 py-1 rounded-full text-white/80 hover:text-white font-semibold transition-colors cursor-pointer">
+                    Alcázar
+                </button>
+            </div>
+        </div>
+
+        <!-- Titular monumental central -->
+        <div class="relative z-20 max-w-5xl w-full mx-auto px-6 sm:px-10 py-12 text-center flex flex-col items-center">
+            <div class="gold-divider mb-5">
+                <span class="font-mono-data text-[10px] sm:text-xs uppercase tracking-[0.32em] text-[#F5D076] font-semibold">
+                    Soneja · La Granja · Segovia · El Escorial
+                </span>
+            </div>
+
+            <h1 class="font-royal font-extrabold text-white tracking-wider drop-shadow-[0_12px_32px_rgba(0,0,0,0.55)]"
+                style="font-size: clamp(2.8rem, 8.8vw, 7.2rem);">
+                RUTA <span class="text-[#E6C578]">REAL</span>
+            </h1>
+
+            <p class="font-editorial italic text-xl sm:text-3xl text-[#FDFBF7]/95 mt-4 max-w-2xl leading-snug drop-shadow">
+                «Tres jornadas señoriales entre palacios borbónicos, arcos romanos y la mejor mesa de Castilla.»
+            </p>
+
+            <!-- Botones principales de acción -->
+            <div class="mt-8 flex flex-wrap items-center justify-center gap-3.5">
+                <a href="#itinerario"
+                   class="group inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full bg-[#B68B3A] hover:bg-[#9E752B] text-white text-xs sm:text-sm font-bold tracking-wide shadow-xl shadow-black/35 transition-all">
+                    <span>Explorar Itinerario (3 Días)</span>
+                    <i data-lucide="arrow-down" class="w-4 h-4 group-hover:translate-y-0.5 transition-transform"></i>
+                </a>
+                <a href="#parador"
+                   class="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-white/15 hover:bg-white/25 backdrop-blur-md text-white border border-white/30 text-xs sm:text-sm font-bold tracking-wide transition-all">
+                    <i data-lucide="bed-double" class="w-4 h-4 text-[#F5D076]"></i>
+                    <span>Ver Hoteles &amp; Rutas</span>
+                </a>
+            </div>
+        </div>
+
+        <!-- Franja inferior de acceso directo a las 3 jornadas -->
+        <div class="relative z-20 max-w-6xl w-full mx-auto px-6 sm:px-10 pb-8 sm:pb-10">
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 sm:gap-3 bg-black/35 backdrop-blur-md border border-white/15 rounded-2xl p-3">
+                <a href="#itinerario" onclick="switchDay('day1')"
+                   class="flex items-center justify-between px-4 py-2.5 rounded-xl bg-white/5 hover:bg-white/15 border border-white/10 transition-colors">
+                    <div>
+                        <span class="block font-mono-data text-[10px] uppercase tracking-widest text-[#F5D076]">Lunes 25</span>
+                        <span class="font-royal text-sm font-bold text-white">La Granja &amp; Jardines</span>
+                    </div>
+                    <i data-lucide="chevron-right" class="w-4 h-4 text-[#F5D076]"></i>
+                </a>
+
+                <a href="#itinerario" onclick="switchDay('day2')"
+                   class="flex items-center justify-between px-4 py-2.5 rounded-xl bg-white/5 hover:bg-white/15 border border-white/10 transition-colors">
+                    <div>
+                        <span class="block font-mono-data text-[10px] uppercase tracking-widest text-[#F5D076]">Martes 26</span>
+                        <span class="font-royal text-sm font-bold text-white">Segovia de Postal</span>
+                    </div>
+                    <i data-lucide="chevron-right" class="w-4 h-4 text-[#F5D076]"></i>
+                </a>
+
+                <a href="#itinerario" onclick="switchDay('day3')"
+                   class="flex items-center justify-between px-4 py-2.5 rounded-xl bg-white/5 hover:bg-white/15 border border-white/10 transition-colors">
+                    <div>
+                        <span class="block font-mono-data text-[10px] uppercase tracking-widest text-[#F5D076]">Miércoles 27 · Gratis 15h</span>
+                        <span class="font-royal text-sm font-bold text-white">El Escorial &amp; Soneja</span>
+                    </div>
+                    <i data-lucide="chevron-right" class="w-4 h-4 text-[#F5D076]"></i>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- ======================================================================
+         SECCIÓN 01: VUESTROS DOS ALOJAMIENTOS & LIBRO DE RUTA EN COCHE
+         ====================================================================== -->
+    <section id="parador" class="relative z-10 scroll-mt-20 max-w-6xl mx-auto px-4 sm:px-6 pt-14 pb-6 reveal">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-7">
+            <div>
+                <span class="font-mono-data text-[11px] font-bold uppercase tracking-[0.24em] text-[#B68B3A]">01 / Estancias &amp; Carretera</span>
+                <h2 class="font-royal text-3xl sm:text-4xl font-bold text-[#183A2C] mt-1.5">VUESTROS DOS HOTELES</h2>
+            </div>
+            <p class="text-xs sm:text-sm text-neutral-600 max-w-md">
+                Una noche palaciega en el Parador de La Granja y una segunda noche en el corazón histórico de Segovia, con GPS directo a cada puerta.
+            </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+            <!-- HOTEL 1: Parador de La Granja (6 columnas) -->
+            <div class="lg:col-span-6 royal-card rounded-3xl overflow-hidden flex flex-col justify-between">
+                <div class="relative h-52 overflow-hidden">
+                    <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Parador_de_La_Granja_(2008).jpg?width=900"
+                         alt="Parador de La Granja — Casa de los Infantes"
+                         class="w-full h-full object-cover"
+                         onerror="this.src='https://placehold.co/600x400/183A2C/D9B464?text=PARADOR+LA+GRANJA'">
+                    <div class="absolute inset-0 bg-gradient-to-t from-[#10281E]/65 via-transparent to-transparent"></div>
+                    <span class="absolute top-3.5 left-3.5 font-mono-data text-[10px] font-bold uppercase tracking-widest bg-[#142B21]/90 text-[#F5D076] border border-[#D9B464]/35 px-3 py-1 rounded-full">
+                        Hotel 1 · Noche Lun 25
+                    </span>
+                    <span class="absolute bottom-3.5 right-3.5 font-mono-data text-[10px] font-bold uppercase tracking-widest bg-white/90 text-[#183A2C] px-2.5 py-1 rounded-full">
+                        ★★★★ Paradores
+                    </span>
+                </div>
+
+                <div class="p-6 flex-1 flex flex-col justify-between gap-4">
+                    <div>
+                        <h3 class="font-royal text-xl sm:text-2xl font-bold text-[#183A2C] leading-snug">
+                            Parador de La Granja
+                        </h3>
+                        <p class="text-xs sm:text-sm text-neutral-600 mt-1.5 leading-relaxed">
+                            Antigua <strong>Casa de los Infantes</strong> (s. XVIII) mandada construir por Carlos III. Patios serenos, cocina castellana y a solo 5 minutos a pie del Palacio Real.
+                        </p>
+                        <p class="font-mono-data text-[11px] text-neutral-500 mt-2.5">
+                            Pl. de los Infantes, 3 · Real Sitio de San Ildefonso
+                        </p>
+                    </div>
+
+                    <div class="flex flex-wrap gap-2 pt-3 border-t border-[#183A2C]/10">
+                        <a href="https://www.google.com/maps/search/?api=1&query=Parador+de+La+Granja"
+                           target="_blank" rel="noopener noreferrer"
+                           class="flex-1 inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-[#183A2C] text-[#FDFBF7] text-xs font-semibold hover:bg-[#7D2E28] transition-colors">
+                            <i data-lucide="map-pin" class="w-3.5 h-3.5 text-[#D9B464]"></i> Google Maps
+                        </a>
+                        <button type="button"
+                                onclick="copyText('Parador de La Granja, Plaza de los Infantes 3, 40100 Real Sitio de San Ildefonso, Segovia', 'Dirección del Parador copiada')"
+                                class="flex-1 inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-[#183A2C]/[0.07] hover:bg-[#183A2C]/[0.14] text-[#183A2C] text-xs font-semibold transition-colors cursor-pointer">
+                            <i data-lucide="copy" class="w-3.5 h-3.5"></i> Copiar dirección
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- HOTEL 2: Real Segovia Apartments (6 columnas) -->
+            <div class="lg:col-span-6 royal-card rounded-3xl overflow-hidden flex flex-col justify-between">
+                <div class="relative h-52 overflow-hidden">
+                    <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Catedral,_Segovia,_Espa%C3%B1a,_2024-06-14,_DD_22.jpg?width=900"
+                         alt="Real Segovia Apartments en el centro histórico de Segovia"
+                         class="w-full h-full object-cover"
+                         onerror="this.src='https://placehold.co/600x400/7D2E28/F5D076?text=REAL+SEGOVIA+APARTMENTS'">
+                    <div class="absolute inset-0 bg-gradient-to-t from-[#10281E]/65 via-transparent to-transparent"></div>
+                    <span class="absolute top-3.5 left-3.5 font-mono-data text-[10px] font-bold uppercase tracking-widest bg-[#7D2E28]/95 text-[#F5D076] border border-[#D9B464]/35 px-3 py-1 rounded-full">
+                        Hotel 2 · Noche Mar 26
+                    </span>
+                    <span class="absolute bottom-3.5 right-3.5 font-mono-data text-[10px] font-bold uppercase tracking-widest bg-white/90 text-[#183A2C] px-2.5 py-1 rounded-full">
+                        Plena Calle Real
+                    </span>
+                </div>
+
+                <div class="p-6 flex-1 flex flex-col justify-between gap-4">
+                    <div>
+                        <h3 class="font-royal text-xl sm:text-2xl font-bold text-[#183A2C] leading-snug">
+                            Real Segovia Apartments
+                        </h3>
+                        <p class="text-xs sm:text-sm text-neutral-600 mt-1.5 leading-relaxed">
+                            Apartamentos amplios y modernos en el mismísimo corazón de <strong>Calle Juan Bravo (Calle Real)</strong>, a un paso de la Plaza Mayor, la Catedral y el Acueducto para disfrutar Segovia de noche a pie.
+                        </p>
+                        <p class="font-mono-data text-[11px] text-neutral-500 mt-2.5">
+                            C. Juan Bravo, 32 · 40001 Segovia
+                        </p>
+                    </div>
+
+                    <div class="flex flex-wrap gap-2 pt-3 border-t border-[#183A2C]/10">
+                        <a href="https://www.google.com/maps/search/?api=1&query=Apartamentos+Real+Segovia,+Calle+Juan+Bravo+32,+Segovia"
+                           target="_blank" rel="noopener noreferrer"
+                           class="flex-1 inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-[#183A2C] text-[#FDFBF7] text-xs font-semibold hover:bg-[#7D2E28] transition-colors">
+                            <i data-lucide="map-pin" class="w-3.5 h-3.5 text-[#D9B464]"></i> Google Maps
+                        </a>
+                        <button type="button"
+                                onclick="copyText('Apartamentos Real Segovia, Calle Juan Bravo 32, 40001 Segovia', 'Dirección de Real Segovia Apartments copiada')"
+                                class="flex-1 inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-[#183A2C]/[0.07] hover:bg-[#183A2C]/[0.14] text-[#183A2C] text-xs font-semibold transition-colors cursor-pointer">
+                            <i data-lucide="copy" class="w-3.5 h-3.5"></i> Copiar dirección
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- BENTO 2: Selector interactivo de tramos en coche (12 columnas horizontal en escritorio) -->
+            <div class="lg:col-span-12 bg-[#142B21] text-[#FDFBF7] rounded-3xl p-6 sm:p-7 shadow-xl border border-[#B68B3A]/40 relative overflow-hidden">
+                <div class="pointer-events-none absolute -top-14 -right-14 w-56 h-56 rounded-full bg-[#B68B3A]/20 blur-3xl"></div>
+
+                <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
+                    <div class="lg:col-span-5">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="font-mono-data text-[10px] font-bold uppercase tracking-[0.2em] text-[#D9B464] inline-flex items-center gap-1.5">
+                                <i data-lucide="car" class="w-3.5 h-3.5"></i> Libro de Ruta en Coche
+                            </span>
+                            <span class="font-mono-data text-[10px] text-white/60">GPS DIRECTO</span>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-2 mt-4" role="group" aria-label="Etapas en coche">
+                            <button type="button" onclick="selectDriveLeg('leg1')" data-leg="leg1" class="leg-btn px-3 py-2.5 rounded-xl bg-[#B68B3A] text-white text-[11px] font-bold text-left transition-all cursor-pointer">
+                                1. Soneja → Granja
+                            </button>
+                            <button type="button" onclick="selectDriveLeg('leg2')" data-leg="leg2" class="leg-btn px-3 py-2.5 rounded-xl bg-white/10 text-white/85 text-[11px] font-semibold text-left hover:bg-white/20 transition-all cursor-pointer">
+                                2. Granja → Segovia
+                            </button>
+                            <button type="button" onclick="selectDriveLeg('leg3')" data-leg="leg3" class="leg-btn px-3 py-2.5 rounded-xl bg-white/10 text-white/85 text-[11px] font-semibold text-left hover:bg-white/20 transition-all cursor-pointer">
+                                3. Segovia → Escorial
+                            </button>
+                            <button type="button" onclick="selectDriveLeg('leg4')" data-leg="leg4" class="leg-btn px-3 py-2.5 rounded-xl bg-white/10 text-white/85 text-[11px] font-semibold text-left hover:bg-white/20 transition-all cursor-pointer">
+                                4. Escorial → Soneja
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-7 flex flex-col sm:flex-row items-stretch sm:items-center gap-4 rounded-2xl bg-white/[0.07] border border-white/10 p-4 sm:p-5">
+                        <div class="flex-1">
+                            <div class="flex items-center justify-between sm:justify-start gap-3">
+                                <span id="leg-duration" class="font-royal text-xl font-bold text-[#F5D076]">~4 h 20 min</span>
+                                <span id="leg-distance" class="font-mono-data text-xs font-semibold text-white/80 bg-white/10 px-2.5 py-0.5 rounded-full">~415 km</span>
+                            </div>
+                            <p id="leg-desc" class="text-xs sm:text-sm text-white/85 mt-2 leading-relaxed">
+                                Carretera cómoda desde Soneja hacia la Sierra de Guadarrama. Ideal parar a mitad de camino a estirar las piernas y tomar un café tranquilo.
+                            </p>
+                        </div>
+
+                        <a id="leg-maps-link"
+                           href="https://www.google.com/maps/dir/?api=1&origin=Soneja,+Castellon&destination=Parador+de+La+Granja&travelmode=driving"
+                           target="_blank" rel="noopener noreferrer"
+                           class="shrink-0 inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-[#B68B3A] hover:bg-[#99722C] text-white text-xs font-bold uppercase tracking-wider transition-colors">
+                            <i data-lucide="navigation" class="w-4 h-4"></i>
+                            <span id="leg-cta">Abrir Soneja → Parador</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- BENTO 3: 4 Métricas clave -->
+            <div class="lg:col-span-12 grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4">
+                <div class="royal-card rounded-2xl p-4 sm:p-5 flex items-center gap-3.5">
+                    <div class="w-10 h-10 rounded-xl bg-[#183A2C]/10 text-[#183A2C] flex items-center justify-center shrink-0">
+                        <i data-lucide="crown" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <p class="font-mono-data text-[10px] font-bold uppercase tracking-widest text-neutral-500">Lunes 25</p>
+                        <p class="text-sm sm:text-base font-bold text-[#183A2C]">La Granja &amp; Jardines</p>
+                    </div>
+                </div>
+
+                <div class="royal-card rounded-2xl p-4 sm:p-5 flex items-center gap-3.5">
+                    <div class="w-10 h-10 rounded-xl bg-[#7D2E28]/12 text-[#7D2E28] flex items-center justify-center shrink-0">
+                        <i data-lucide="landmark" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <p class="font-mono-data text-[10px] font-bold uppercase tracking-widest text-neutral-500">Martes 26</p>
+                        <p class="text-sm sm:text-base font-bold text-[#183A2C]">Segovia Imprescindible</p>
+                    </div>
+                </div>
+
+                <div class="royal-card rounded-2xl p-4 sm:p-5 flex items-center gap-3.5">
+                    <div class="w-10 h-10 rounded-xl bg-[#B68B3A]/20 text-[#8F6A24] flex items-center justify-center shrink-0">
+                        <i data-lucide="ticket" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <p class="font-mono-data text-[10px] font-bold uppercase tracking-widest text-neutral-500">Miércoles 27</p>
+                        <p class="text-sm sm:text-base font-bold text-[#183A2C]">Escorial Gratis (15h)</p>
+                    </div>
+                </div>
+
+                <div class="royal-card rounded-2xl p-4 sm:p-5 flex items-center gap-3.5">
+                    <div class="w-10 h-10 rounded-xl bg-emerald-900/10 text-emerald-900 flex items-center justify-center shrink-0">
+                        <i data-lucide="utensils" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <p class="font-mono-data text-[10px] font-bold uppercase tracking-widest text-neutral-500">Mesa</p>
+                        <p class="text-sm sm:text-base font-bold text-[#183A2C]">Judiones &amp; Cochinillo</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ======================================================================
+         BANNER PARALLAX DEL ALCÁZAR DE SEGOVIA
+         ====================================================================== -->
+    <section class="relative z-10 parallax-banner w-full py-24 sm:py-36 my-14 flex items-center justify-center px-4 text-center overflow-hidden">
+        <div class="max-w-4xl mx-auto relative z-10 reveal px-4">
+            <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-black/35 backdrop-blur-md border border-[#D9B464]/45 text-[11px] font-mono-data font-bold uppercase tracking-[0.28em] text-[#F5D076] mb-6">
+                <span>✦</span>
+                <span>Reales Sitios de Castilla</span>
+                <span>✦</span>
+            </div>
+            <h2 class="font-royal font-bold text-white text-3xl sm:text-5xl md:text-6xl tracking-wide drop-shadow-2xl leading-tight">
+                DISFRUTAD SIN PRISA, COMO <span class="text-[#F5D076]">AUTÉNTICOS REYES.</span>
+            </h2>
+            <p class="font-editorial italic text-white/90 text-xl sm:text-2xl mt-5 max-w-2xl mx-auto leading-relaxed">
+                «Tres días de historia viva, miradores de cuento y largas sobremesas al abrigo de la sierra.»
+            </p>
+        </div>
+    </section>
+
+    <!-- ======================================================================
+         SECCIÓN 02: APARCAMIENTOS SIN ESTRÉS & LOGÍSTICA EN COCHE
+         ====================================================================== -->
+    <section id="carretera" class="relative z-10 scroll-mt-20 max-w-6xl mx-auto px-4 sm:px-6 pb-16 reveal">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-8">
+            <div>
+                <span class="font-mono-data text-[11px] font-bold uppercase tracking-[0.24em] text-[#B68B3A]">02 / Conducir sin Estrés</span>
+                <h2 class="font-royal text-3xl sm:text-5xl font-bold text-[#183A2C] mt-1.5">DÓNDE APARCAR</h2>
+            </div>
+            <p class="text-xs sm:text-sm text-neutral-600 max-w-md">
+                Los mejores parkings en cada destino para dejar el coche a la primera y disfrutar caminando sin dar vueltas.
+            </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <!-- Selector interactivo de parkings -->
+            <div class="lg:col-span-7 royal-card rounded-3xl p-6 sm:p-7 flex flex-col justify-between gap-5">
+                <div>
+                    <div class="flex flex-wrap gap-2" role="group" aria-label="Elegir ciudad para ver aparcamiento">
+                        <button type="button" onclick="selectParking('granja')" data-park="granja"
+                                class="park-pill px-4 py-2 rounded-xl bg-[#183A2C] border border-[#183A2C] text-white text-xs font-bold shadow-sm transition-all cursor-pointer">
+                            La Granja (Lun 25)
+                        </button>
+                        <button type="button" onclick="selectParking('segovia')" data-park="segovia"
+                                class="park-pill px-4 py-2 rounded-xl bg-white border border-[#183A2C]/20 text-[#183A2C] text-xs font-bold hover:border-[#B68B3A] transition-all cursor-pointer">
+                            Segovia (Mar 26)
+                        </button>
+                        <button type="button" onclick="selectParking('escorial')" data-park="escorial"
+                                class="park-pill px-4 py-2 rounded-xl bg-white border border-[#183A2C]/20 text-[#183A2C] text-xs font-bold hover:border-[#B68B3A] transition-all cursor-pointer">
+                            El Escorial (Mié 27)
+                        </button>
+                    </div>
+
+                    <div id="parking-info-box" class="mt-5 rounded-2xl bg-[#F6EFE1] border border-[#B68B3A]/40 p-4 text-sm text-neutral-800 leading-relaxed">
+                        <strong class="text-[#183A2C]">Garaje del Parador de La Granja:</strong> El propio Parador dispone de aparcamiento privado para huéspedes. Una vez allí, todo el centro y el Palacio se recorren a pie en 5 minutos.
+                    </div>
+                </div>
+
+                <div class="pt-4 border-t border-[#183A2C]/10 flex items-center justify-between flex-wrap gap-3">
+                    <span class="font-mono-data text-[11px] text-neutral-500">Acceso directo a la entrada del aparcamiento</span>
+                    <a id="parking-maps-link"
+                       href="https://www.google.com/maps/search/?api=1&query=Parador+de+La+Granja"
+                       target="_blank" rel="noopener noreferrer"
+                       class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#183A2C] hover:bg-[#7D2E28] text-white text-xs font-bold transition-colors">
+                        <i data-lucide="navigation" class="w-3.5 h-3.5 text-[#D9B464]"></i>
+                        <span id="parking-cta">Abrir Parador de La Granja</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Consejos prácticos de carretera -->
+            <div class="lg:col-span-5 royal-card rounded-3xl p-6 sm:p-7 flex flex-col justify-between gap-4">
+                <div>
+                    <span class="inline-flex items-center gap-1.5 font-mono-data text-[10px] font-bold uppercase tracking-widest bg-[#7D2E28] text-white px-3 py-1 rounded-full">
+                        <i data-lucide="shield-check" class="w-3.5 h-3.5"></i> Viaje Cómodo
+                    </span>
+                    <h3 class="font-royal text-xl font-bold text-[#183A2C] mt-3">Claves para disfrutar el coche</h3>
+                    <ul class="mt-3 space-y-2.5 text-xs sm:text-sm text-neutral-700 leading-relaxed">
+                        <li class="flex items-start gap-2.5">
+                            <i data-lucide="check-circle-2" class="w-4 h-4 text-[#B68B3A] shrink-0 mt-0.5"></i>
+                            <span>En <strong>Segovia</strong> la calle Juan Bravo (donde está <strong>Real Segovia Apartments</strong>) es peatonal: dejad el coche en el Parking del Acueducto o Catedral (a 5 min a pie).</span>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <i data-lucide="check-circle-2" class="w-4 h-4 text-[#B68B3A] shrink-0 mt-0.5"></i>
+                            <span>De <strong>Segovia a El Escorial</strong> (miércoles 27) es un trayecto comodísimo de menos de 1 hora cruzando la Sierra de Guadarrama.</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ======================================================================
+         SECCIÓN 03: ITINERARIO INTERACTIVO DE 3 DÍAS
+         ====================================================================== -->
+    <section id="itinerario" class="relative z-10 scroll-mt-20 max-w-6xl mx-auto px-4 sm:px-6 pb-10 reveal">
+        <div class="text-center max-w-2xl mx-auto mb-8">
+            <span class="font-mono-data text-[11px] font-bold uppercase tracking-[0.24em] text-[#B68B3A]">03 / Cuaderno de Viaje</span>
+            <h2 class="font-royal text-3xl sm:text-5xl font-bold text-[#183A2C] mt-1.5">VUESTRO ITINERARIO</h2>
+            <p class="text-neutral-600 text-sm sm:text-base mt-3 leading-relaxed">
+                Cada parada tiene su ruta ya preparada en Google Maps (a pie o en coche). Tocad el número de cada etapa para ir marcando lo visitado.
+            </p>
+        </div>
+
+        <!-- Selector de 3 días + Barra de progreso -->
+        <div class="max-w-3xl mx-auto mb-9 flex flex-col items-center gap-5">
+            <div class="inline-flex p-1.5 rounded-full bg-white/90 border border-[#183A2C]/15 shadow-sm gap-1.5 flex-wrap justify-center" role="tablist" aria-label="Días del itinerario">
+                <button type="button" id="btn-day1" role="tab" aria-selected="true" onclick="switchDay('day1')"
+                        class="tab-btn active px-5 sm:px-6 py-2.5 rounded-full border border-transparent text-xs sm:text-sm font-bold text-[#183A2C] transition-all cursor-pointer">
+                    Lun 25 • La Granja
+                </button>
+                <button type="button" id="btn-day2" role="tab" aria-selected="false" onclick="switchDay('day2')"
+                        class="tab-btn px-5 sm:px-6 py-2.5 rounded-full border border-transparent text-xs sm:text-sm font-bold text-[#183A2C] transition-all cursor-pointer">
+                    Mar 26 • Segovia Top
+                </button>
+                <button type="button" id="btn-day3" role="tab" aria-selected="false" onclick="switchDay('day3')"
+                        class="tab-btn px-5 sm:px-6 py-2.5 rounded-full border border-transparent text-xs sm:text-sm font-bold text-[#183A2C] transition-all cursor-pointer">
+                    Mié 27 • El Escorial (Gratis)
+                </button>
+            </div>
+
+            <!-- Indicador de progreso del día -->
+            <div class="w-full bg-[#FDFBF7] border border-[#183A2C]/15 rounded-2xl px-4 py-3 flex items-center justify-between gap-4">
+                <div class="flex items-center gap-2.5">
+                    <span class="w-2.5 h-2.5 rounded-full bg-[#B68B3A]"></span>
+                    <span id="day-progress-label" class="font-mono-data text-xs font-semibold text-[#183A2C]">0 de 5 paradas completadas</span>
+                </div>
+                <div class="flex-1 max-w-[190px] h-2 rounded-full bg-[#183A2C]/10 overflow-hidden">
+                    <div id="day-progress-bar" class="h-full bg-gradient-to-r from-[#183A2C] via-[#B68B3A] to-[#D9B464] rounded-full transition-all duration-500" style="width: 0%;"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Timeline dinámico -->
+        <div id="timeline-container" class="relative royal-timeline space-y-5 pl-12 sm:pl-14">
+            <!-- Rellenado dinámicamente con JavaScript -->
+        </div>
+    </section>
+
+    <!-- ======================================================================
+         CARTA CON SELLO DE LACRE: ENCARGO ESPECIAL DE ANA (ADAPTADO POR DÍA)
+         ====================================================================== -->
+    <section class="relative z-10 max-w-3xl mx-auto px-4 sm:px-6 py-10 reveal">
+        <div class="royal-letter rounded-3xl px-6 py-6 sm:px-9 sm:py-7 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-5">
+            <div class="flex items-start sm:items-center gap-4 sm:gap-5">
+                <!-- Sello de lacre burdeos -->
+                <div class="w-14 h-14 rounded-full bg-[#7D2E28] text-[#F5D076] flex items-center justify-center shrink-0 border-2 border-[#D9B464] shadow-md">
+                    <i data-lucide="heart" class="w-6 h-6"></i>
+                </div>
+                <div>
+                    <span id="photo-mission-badge" class="inline-block font-mono-data text-[10px] font-bold uppercase tracking-[0.22em] bg-[#183A2C] text-[#D9B464] px-3 py-0.5 rounded-full">
+                        Encargo Especial de Ana · Lun 25 (La Granja)
+                    </span>
+                    <p id="photo-mission-desc" class="font-editorial font-semibold text-xl sm:text-2xl text-[#183A2C] mt-2 leading-snug">
+                        «Mandadnos una foto paseando como reyes por los jardines del Palacio de La Granja (y otra del primer plato de judiones).»
+                    </p>
+                </div>
+            </div>
+
+            <button type="button"
+                    id="photo-mission-btn"
+                    onclick="togglePhotoMission()"
+                    class="w-full sm:w-auto shrink-0 inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-[#183A2C] text-[#FDFBF7] text-xs font-bold hover:bg-[#7D2E28] transition-colors cursor-pointer">
+                <i data-lucide="camera" class="w-4 h-4 text-[#D9B464]"></i>
+                <span id="photo-mission-text">Marcar foto hecha</span>
+            </button>
+        </div>
+    </section>
+
+    <!-- ======================================================================
+         SECCIÓN 04: GALERÍA DE RINCONES & PHOTO SPOTS (TIKTOK / INSTAGRAM)
+         ====================================================================== -->
+    <section id="fotos" class="relative z-10 scroll-mt-20 max-w-6xl mx-auto px-4 sm:px-6 pb-16 pt-8 reveal">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-5 mb-8">
+            <div>
+                <span class="font-mono-data text-[11px] font-bold uppercase tracking-[0.24em] text-[#B68B3A]">04 / Postales Imprescindibles</span>
+                <h2 class="font-royal text-3xl sm:text-5xl font-bold text-[#183A2C] mt-1.5">RINCONES DE POSTAL</h2>
+                <p class="text-xs sm:text-sm text-neutral-600 mt-2">
+                    Tocad cualquier postal para desplegarla en el acordeón o pulsad la lupa para verla a pantalla completa.
+                </p>
+            </div>
+
+            <!-- Filtros por destino -->
+            <div class="flex flex-wrap items-center gap-2" role="group" aria-label="Filtrar rincones por zona">
+                <button type="button" data-filter="all" onclick="renderSpots('all')"
+                        class="spot-filter-btn active px-4 py-2 rounded-full text-xs font-bold bg-white border border-[#183A2C]/15 text-[#183A2C] hover:border-[#B68B3A] transition-colors cursor-pointer">
+                    Todos (6)
+                </button>
+                <button type="button" data-filter="granja" onclick="renderSpots('granja')"
+                        class="spot-filter-btn px-4 py-2 rounded-full text-xs font-bold bg-white border border-[#183A2C]/15 text-[#183A2C] hover:border-[#B68B3A] transition-colors cursor-pointer">
+                    La Granja (2)
+                </button>
+                <button type="button" data-filter="segovia" onclick="renderSpots('segovia')"
+                        class="spot-filter-btn px-4 py-2 rounded-full text-xs font-bold bg-white border border-[#183A2C]/15 text-[#183A2C] hover:border-[#B68B3A] transition-colors cursor-pointer">
+                    Segovia Viral (3)
+                </button>
+                <button type="button" data-filter="escorial" onclick="renderSpots('escorial')"
+                        class="spot-filter-btn px-4 py-2 rounded-full text-xs font-bold bg-white border border-[#183A2C]/15 text-[#183A2C] hover:border-[#B68B3A] transition-colors cursor-pointer">
+                    El Escorial (1)
+                </button>
+            </div>
+        </div>
+
+        <div id="spots-grid" class="spots-accordion" role="region" aria-label="Galería acordeón de Rincones de Postal">
+            <!-- Generado dinámicamente con JS -->
+        </div>
+    </section>
+
+    <!-- ======================================================================
+         SECCIÓN 05: LETRAS Y ALMA DE CASTILLA (CITAS LITERARIAS)
+         ====================================================================== -->
+    <section id="citas" class="relative z-10 scroll-mt-20 max-w-6xl mx-auto px-4 sm:px-6 pb-16 reveal">
+        <div class="bg-[#142B21] text-[#FDFBF7] rounded-[2rem] p-7 sm:p-11 md:p-14 border border-[#B68B3A]/40 shadow-2xl relative overflow-hidden">
+            <div class="pointer-events-none absolute -top-24 -right-24 w-72 h-72 rounded-full bg-[#B68B3A]/20 blur-3xl"></div>
+            <div class="pointer-events-none absolute -bottom-24 -left-24 w-64 h-64 rounded-full bg-[#7D2E28]/25 blur-3xl"></div>
+
+            <!-- Cabecera -->
+            <div class="relative z-10 flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-6 border-b border-white/10">
+                <div>
+                    <span class="font-mono-data text-[11px] font-bold uppercase tracking-[0.24em] text-[#D9B464]">
+                        05 / Letras de Castilla
+                    </span>
+                    <h2 class="font-royal text-2xl sm:text-4xl font-bold text-white mt-1.5 tracking-wide">
+                        VOCES DE LA SIERRA Y LA HISTORIA
+                    </h2>
+                </div>
+                <span id="quote-counter" class="font-mono-data text-xs font-semibold text-[#D9B464] bg-white/5 border border-[#D9B464]/30 px-3.5 py-1.5 rounded-full self-start sm:self-auto">
+                    01 / 05
+                </span>
+            </div>
+
+            <!-- Cita principal -->
+            <div id="quote-stage" class="relative z-10 py-8 sm:py-10 transition-opacity duration-300">
+                <div class="font-editorial text-6xl sm:text-7xl text-[#D9B464] leading-none select-none -mb-4">“</div>
+                <blockquote id="quote-text" class="font-editorial italic text-2xl sm:text-3xl md:text-4xl text-white leading-snug max-w-4xl">
+                    Caminante, no hay camino, se hace camino al andar.
+                </blockquote>
+                <p id="quote-context" class="text-sm sm:text-base text-white/75 mt-4 max-w-3xl leading-relaxed">
+                    Antonio Machado vivió doce años en Segovia, paseando cada tarde junto al Eresma y los álamos de la sierra.
+                </p>
+
+                <div class="mt-6 flex flex-wrap items-center gap-3">
+                    <span class="w-8 h-[2px] bg-[#D9B464]"></span>
+                    <span id="quote-author" class="font-mono-data text-xs sm:text-sm font-bold uppercase tracking-[0.18em] text-[#D9B464]">
+                        Antonio Machado
+                    </span>
+                    <span id="quote-work" class="font-mono-data text-[11px] text-white/55">
+                        • Campos de Castilla
+                    </span>
+                </div>
+            </div>
+
+            <!-- Controles -->
+            <div class="relative z-10 pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4">
+                <div id="quote-dots" class="flex items-center gap-2" role="tablist" aria-label="Selector de citas"></div>
+
+                <div class="flex items-center gap-2.5">
+                    <button type="button"
+                            onclick="changeQuote(-1)"
+                            aria-label="Cita anterior"
+                            class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 text-white border border-white/15 transition-colors cursor-pointer">
+                        <i data-lucide="arrow-left" class="w-4 h-4"></i>
+                    </button>
+                    <button type="button"
+                            onclick="changeQuote(1)"
+                            class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#B68B3A] hover:bg-[#99722C] text-white text-xs font-bold tracking-wide transition-colors cursor-pointer">
+                        <span>Siguiente cita</span>
+                        <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ======================================================================
+         SECCIÓN 06: GASTRONOMÍA Y CONSEJOS SEÑORIALES
+         ====================================================================== -->
+    <section id="consejos" class="relative z-10 scroll-mt-20 max-w-6xl mx-auto px-4 sm:px-6 pb-20 reveal">
+        <div class="text-center max-w-2xl mx-auto mb-10">
+            <span class="font-mono-data text-[11px] font-bold uppercase tracking-[0.24em] text-[#B68B3A]">06 / Buen Comer &amp; Detalles</span>
+            <h2 class="font-royal text-3xl sm:text-5xl font-bold text-[#183A2C] mt-1.5">MESA &amp; CONSEJOS</h2>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <!-- Card 1: Judiones -->
+            <div class="royal-card rounded-3xl p-5 flex flex-col justify-between">
+                <div>
+                    <div class="w-11 h-11 rounded-2xl bg-[#183A2C]/10 text-[#183A2C] flex items-center justify-center mb-4">
+                        <i data-lucide="soup" class="w-5 h-5"></i>
+                    </div>
+                    <h3 class="font-royal font-bold text-base text-[#183A2C]">Judiones de La Granja</h3>
+                    <p class="text-xs text-neutral-600 mt-2 leading-relaxed">
+                        El plato estrella del Día 1: judiones mantecosos guisados a fuego lento con chorizo y oreja. Imprescindible en el propio pueblo o en el restaurante del Parador.
+                    </p>
+                </div>
+                <span class="mt-4 font-mono-data text-[10px] uppercase tracking-widest text-[#183A2C] font-bold">Día 1 · Tradición</span>
+            </div>
+
+            <!-- Card 2: Cochinillo y Ponche -->
+            <div class="royal-card rounded-3xl p-5 flex flex-col justify-between">
+                <div>
+                    <div class="w-11 h-11 rounded-2xl bg-[#7D2E28]/15 text-[#7D2E28] flex items-center justify-center mb-4">
+                        <i data-lucide="utensils-crossed" class="w-5 h-5"></i>
+                    </div>
+                    <h3 class="font-royal font-bold text-base text-[#183A2C]">Cochinillo &amp; Ponche</h3>
+                    <p class="text-xs text-neutral-600 mt-2 leading-relaxed">
+                        En Segovia reservad mesa con antelación en <strong>José María</strong>, <strong>Mesón de Cándido</strong> o <strong>Duque</strong>. Y de postre o merienda, un <strong>Ponche Segoviano</strong> en <em>Limón y Menta</em>.
+                    </p>
+                </div>
+                <span class="mt-4 font-mono-data text-[10px] uppercase tracking-widest text-[#7D2E28] font-bold">Día 2 · Imprescindible</span>
+            </div>
+
+            <!-- Card 3: Entradas Patrimonio Nacional -->
+            <div class="royal-card rounded-3xl p-5 flex flex-col justify-between">
+                <div>
+                    <div class="w-11 h-11 rounded-2xl bg-[#B68B3A]/20 text-[#99722C] flex items-center justify-center mb-4">
+                        <i data-lucide="ticket" class="w-5 h-5"></i>
+                    </div>
+                    <h3 class="font-royal font-bold text-base text-[#183A2C]">Gratis el Miércoles 27</h3>
+                    <p class="text-xs text-neutral-600 mt-2 leading-relaxed">
+                        En <strong>El Escorial</strong> la entrada es <strong>gratuita los miércoles a partir de las 15:00 h</strong> (presentando el DNI en taquilla). Recordad también que el <strong>lunes 25</strong> cierra el interior del Palacio de La Granja, pero sus jardines abren gratis todo el día (y el interior abre el martes 26 a las 10:00).
+                    </p>
+                </div>
+                <a href="https://entradas.patrimonionacional.es/" target="_blank" rel="noopener noreferrer"
+                   class="mt-4 inline-flex items-center justify-between py-1.5 px-3 rounded-lg bg-[#183A2C]/10 hover:bg-[#183A2C] hover:text-white text-[#183A2C] font-mono-data text-[10px] font-bold uppercase tracking-wider transition-colors">
+                    <span>Patrimonio Nacional</span>
+                    <i data-lucide="external-link" class="w-3 h-3"></i>
+                </a>
+            </div>
+
+            <!-- Card 4: Clima de la Sierra -->
+            <div class="royal-card rounded-3xl p-5 flex flex-col justify-between">
+                <div>
+                    <div class="w-11 h-11 rounded-2xl bg-sky-100 text-sky-900 flex items-center justify-center mb-4">
+                        <i data-lucide="wind" class="w-5 h-5"></i>
+                    </div>
+                    <h3 class="font-royal font-bold text-base text-[#183A2C]">Aire de la Sierra</h3>
+                    <p class="text-xs text-neutral-600 mt-2 leading-relaxed">
+                        La Granja está a 1.190 m de altitud. Aunque haga sol radiante al mediodía, al caer la tarde refresca bastante: llevad chaqueta abrigada y calzado cómodo para el adoquín.
+                    </p>
+                </div>
+                <span class="mt-4 font-mono-data text-[10px] uppercase tracking-widest text-sky-900 font-bold">Equipaje Inteligente</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- ======================================================================
+         FOOTER SEÑORIAL
+         ====================================================================== -->
+    <footer class="relative z-10 border-t border-[#183A2C]/15 bg-[#FDFBF7]/95 backdrop-blur-sm py-12 px-4 text-center">
+        <div class="max-w-4xl mx-auto">
+            <div class="font-royal text-3xl sm:text-4xl font-bold text-[#183A2C] tracking-wider">RUTA REAL</div>
+            <p class="font-mono-data text-xs font-semibold uppercase tracking-[0.24em] text-[#B68B3A] mt-2">
+                Del 25 al 27 • Soneja • La Granja • Segovia • El Escorial
+            </p>
+            <p class="font-editorial italic text-base sm:text-lg text-neutral-600 mt-4">
+                Preparado con todo el cariño para los padres de Ana — ¡Buen viaje y a disfrutar!
+            </p>
+        </div>
+    </footer>
+
+    <!-- ======================================================================
+         BARRA FLOTANTE INFERIOR PARA MÓVIL (SÓLIDA Y SIEMPRE VISIBLE)
+         ====================================================================== -->
+    <div class="md:hidden fixed bottom-4 inset-x-3 z-50 flex justify-center pointer-events-none">
+        <nav aria-label="Accesos rápidos móvil"
+             class="pointer-events-auto bg-[#142B21] text-[#FDFBF7] border border-[#D9B464]/35 rounded-full px-2 py-2 shadow-[0_14px_34px_rgba(16,40,30,0.5)] flex items-center gap-1">
+            <a href="#itinerario" class="flex items-center gap-1.5 px-3 py-2 rounded-full text-[11px] font-semibold hover:bg-white/10 transition-colors">
+                <i data-lucide="route" class="w-3.5 h-3.5 text-[#D9B464]"></i>
+                <span>Ruta</span>
+            </a>
+            <a href="#carretera" class="flex items-center gap-1.5 px-3 py-2 rounded-full text-[11px] font-semibold hover:bg-white/10 transition-colors">
+                <i data-lucide="car" class="w-3.5 h-3.5 text-[#D9B464]"></i>
+                <span>Parking</span>
+            </a>
+            <a href="#fotos" class="flex items-center gap-1.5 px-3 py-2 rounded-full text-[11px] font-semibold hover:bg-white/10 transition-colors">
+                <i data-lucide="camera" class="w-3.5 h-3.5 text-[#D9B464]"></i>
+                <span>Spots</span>
+            </a>
+            <a href="#consejos" class="flex items-center gap-1.5 px-3 py-2 rounded-full text-[11px] font-semibold hover:bg-white/10 transition-colors">
+                <i data-lucide="utensils" class="w-3.5 h-3.5 text-[#D9B464]"></i>
+                <span>Mesa</span>
+            </a>
+            <a href="#parador"
+               class="flex items-center gap-1.5 px-3.5 py-2 rounded-full text-[11px] font-bold bg-[#B68B3A] text-white">
+                <i data-lucide="bed-double" class="w-3.5 h-3.5"></i>
+                <span>Hoteles</span>
+            </a>
+        </nav>
+    </div>
+
+    <!-- ======================================================================
+         LIGHTBOX MODAL CON NAVEGACIÓN
+         ====================================================================== -->
+    <div id="lightbox"
+         role="dialog"
+         aria-modal="true"
+         aria-labelledby="lightbox-title"
+         class="fixed inset-0 z-[130] bg-[#0D1A14]/90 hidden items-center justify-center p-4 sm:p-8 opacity-0"
+         onclick="closeLightbox()">
+        <button type="button"
+                onclick="closeLightbox()"
+                class="absolute top-5 right-5 w-11 h-11 rounded-full bg-white/15 hover:bg-[#B68B3A] text-white flex items-center justify-center transition-colors cursor-pointer z-20"
+                aria-label="Cerrar zoom">
+            <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+
+        <button type="button"
+                onclick="event.stopPropagation(); navigateLightbox(-1)"
+                class="absolute left-3 sm:left-6 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-white/15 hover:bg-[#B68B3A] text-white flex items-center justify-center transition-colors cursor-pointer z-20"
+                aria-label="Foto anterior">
+            <i data-lucide="chevron-left" class="w-5 h-5"></i>
+        </button>
+        <button type="button"
+                onclick="event.stopPropagation(); navigateLightbox(1)"
+                class="absolute right-3 sm:right-6 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-white/15 hover:bg-[#B68B3A] text-white flex items-center justify-center transition-colors cursor-pointer z-20"
+                aria-label="Foto siguiente">
+            <i data-lucide="chevron-right" class="w-5 h-5"></i>
+        </button>
+
+        <div class="max-w-4xl w-full flex flex-col items-center gap-4 px-8" onclick="event.stopPropagation()">
+            <img id="lightbox-img" src="" alt="" class="max-h-[68vh] w-auto rounded-2xl shadow-2xl border border-[#D9B464]/35 object-cover">
+            <div class="text-center text-white">
+                <span id="lightbox-badge" class="inline-block font-mono-data text-[10px] uppercase tracking-widest bg-[#B68B3A]/30 border border-[#D9B464]/40 text-[#F5D076] px-3 py-1 rounded-full mb-2"></span>
+                <h3 id="lightbox-title" class="font-royal text-2xl sm:text-3xl font-bold tracking-wide"></h3>
+                <p id="lightbox-desc" class="text-xs sm:text-sm text-white/85 mt-1.5 max-w-xl mx-auto leading-relaxed"></p>
+                <a id="lightbox-link" href="#" target="_blank" rel="noopener noreferrer"
+                   class="mt-4 inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#B68B3A] hover:bg-[#99722C] text-white text-xs font-bold transition-colors">
+                    <i data-lucide="map-pin" class="w-4 h-4"></i> Abrir ubicación en Google Maps
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- ======================================================================
+         TOAST DE NOTIFICACIÓN
+         ====================================================================== -->
+    <div id="toast"
+         role="status"
+         aria-live="polite"
+         class="fixed bottom-20 md:bottom-6 right-4 sm:right-6 z-[140] pointer-events-none opacity-0 translate-y-4 transition-all duration-300">
+        <div class="bg-[#142B21] text-[#FDFBF7] border border-[#D9B464]/40 rounded-2xl px-4 py-3 shadow-2xl flex items-center gap-2.5 text-xs font-semibold">
+            <span class="w-2 h-2 rounded-full bg-[#D9B464] shrink-0"></span>
+            <span id="toast-message">Acción completada</span>
+        </div>
+    </div>
+
+    <!-- ======================================================================
+         JAVASCRIPT DE LA EXPERIENCIA INTERACTIVA
+         ====================================================================== -->
+    <script>
+        /* ----------------------------------------------------------------------
+           1. DATOS DEL VIAJE (3 DÍAS: LA GRANJA, SEGOVIA VIRAL Y EL ESCORIAL)
+           ---------------------------------------------------------------------- */
+        const itineraryData = {
+            day1: [
+                {
+                    id: "r1-1",
+                    time: "09:00",
+                    duration: "~4 h 20 min",
+                    title: "Salida en coche desde Soneja → La Granja de San Ildefonso",
+                    tag: "Viaje de Ida",
+                    badgeColor: "bg-[#183A2C] text-[#D9B464]",
+                    desc: "Salida tranquila desde Soneja rumbo a la Sierra de Guadarrama. Trayecto cómodo por autovía con una parada a mitad de camino para tomar un café y estirar las piernas sin prisas.",
+                    tip: "Pulsad «GPS desde Soneja» y el navegador os llevará directos hasta la puerta del Parador de La Granja.",
+                    googleMaps: "https://www.google.com/maps/dir/?api=1&origin=Soneja,+Castellon&destination=Parador+de+La+Granja&travelmode=driving",
+                    actionLabel: "GPS desde Soneja"
+                },
+                {
+                    id: "r1-2",
+                    time: "13:45",
+                    duration: "Estancia Real",
+                    title: "Check-in en el Parador de La Granja & Comida de Judiones",
+                    tag: "Parador 4★",
+                    badgeColor: "bg-[#B68B3A] text-white",
+                    desc: "Llegada a la histórica Casa de los Infantes (s. XVIII), donde os alojáis. Dejad el coche aparcado y celebrad la llegada con unos auténticos <strong>Judiones de La Granja</strong> en el propio Parador o en Casa Zaca / Madrid.",
+                    tip: "Pedid media ración si pensáis tomar segundo plato: ¡los judiones son generosos y contundentes!",
+                    googleMaps: "https://www.google.com/maps/search/?api=1&query=Parador+de+La+Granja",
+                    actionLabel: "Ver Parador"
+                },
+                {
+                    id: "r1-3",
+                    time: "16:00",
+                    duration: "Acceso gratuito",
+                    title: "Jardines Monumentales y Exterior del Palacio Real de La Granja",
+                    tag: "Gratis Todos los Días",
+                    badgeColor: "bg-[#7D2E28] text-white",
+                    desc: "Paseo sin prisas por el «Versalles español» mandado construir por Felipe V: sus bosques simétricos, estanques, fachadas barrocas y las fuentes mitológicas (la Fama, Neptuno y los Baños de Diana).",
+                    tip: "Aviso clave del lunes 25: el interior del Palacio cierra los lunes por descanso semanal, pero los jardines abren gratis todos los días. Si queréis ver los salones por dentro, podéis entrar mañana martes 26 a las 10:00 (a 5 min del Parador) antes de bajar a Segovia.",
+                    googleMaps: "https://www.google.com/maps/dir/?api=1&origin=Parador+de+La+Granja&destination=Palacio+Real+de+La+Granja+de+San+Ildefonso&travelmode=walking",
+                    actionLabel: "Ir a pie (5 min)"
+                },
+                {
+                    id: "r1-4",
+                    time: "18:30",
+                    duration: "Paseo con encanto",
+                    title: "Centro Histórico de La Granja & Real Fábrica de Cristales",
+                    tag: "Casco Histórico",
+                    badgeColor: "bg-[#183A2C] text-white",
+                    desc: "Paseo sosegado por la Plaza de los Dolores, la calle de la Reina y sus soportales señoriales hasta admirar el edificio monumental de la Real Fábrica de Cristales, famosa por sus lámparas de araña.",
+                    tip: "Ideal para entrar en una confitería del pueblo a tomar un chocolate caliente o comprar dulces artesanos.",
+                    googleMaps: "https://www.google.com/maps/dir/?api=1&origin=Palacio+Real+de+La+Granja+de+San+Ildefonso&destination=Real+Fabrica+de+Cristales+de+La+Granja&waypoints=Plaza+de+los+Dolores,+San+Ildefonso&travelmode=walking",
+                    actionLabel: "Paseo trazado"
+                },
+                {
+                    id: "r1-5",
+                    time: "21:00",
+                    duration: "Noche tranquila",
+                    title: "Cena señorial y descanso en el Parador",
+                    tag: "Relax",
+                    badgeColor: "bg-neutral-800 text-white",
+                    desc: "Cena sin prisas disfrutando de la calma de la sierra y descanso reparador en las habitaciones palaciegas del Parador para afrontar el gran día en Segovia.",
+                    tip: "Si os apetece un extra de mimo, preguntad en recepción por el circuito spa del Parador.",
+                    googleMaps: "https://www.google.com/maps/search/?api=1&query=Parador+de+La+Granja",
+                    actionLabel: "Ubicación Parador"
+                }
+            ],
+            day2: [
+                {
+                    id: "r2-1",
+                    time: "10:00",
+                    duration: "15 min en coche",
+                    title: "Salida del Parador → Segovia, Acueducto & Postigo del Consuelo",
+                    tag: "Viral TikTok #1",
+                    badgeColor: "bg-[#7D2E28] text-white",
+                    desc: "Check-out tranquilo en el Parador de La Granja con las maletas al coche (si os apetece ver el interior del Palacio de La Granja, hoy martes abre a las 10:00). Llegada al Parking del Acueducto en Segovia, check-in o consigna en <strong>Real Segovia Apartments</strong> (C. Juan Bravo, 32) y subida al <strong>Postigo del Consuelo</strong> para la foto más famosa de Instagram y TikTok.",
+                    tip: "Dejad el coche en el Parking Saba Acueducto o Parking Catedral y haced todo Segovia caminando sin estrés.",
+                    googleMaps: "https://www.google.com/maps/dir/?api=1&origin=Parador+de+La+Granja&destination=Parking+Saba+Acueducto+Segovia&travelmode=driving",
+                    actionLabel: "GPS a Segovia"
+                },
+                {
+                    id: "r2-2",
+                    time: "11:00",
+                    duration: "Paseo a pie",
+                    title: "Calle Real, Casa de los Picos, Mirador de la Canaleja y Judería",
+                    tag: "Insta Walk",
+                    badgeColor: "bg-[#B68B3A] text-white",
+                    desc: "El paseo más fotogénico de Segovia: bajad por la Calle Real parando ante los 617 picos de granito de la <strong>Casa de los Picos</strong>, asomaos al <strong>Mirador de la Canaleja</strong> (vistas a la Mujer Muerta) y perderos 10 minutos por los callejones silenciosos de la antigua Judería.",
+                    tip: "Al pulsar el botón de Google Maps os abre automáticamente toda la ruta a pie en orden perfecto.",
+                    googleMaps: "https://www.google.com/maps/dir/?api=1&origin=Acueducto+de+Segovia&destination=Plaza+Mayor,+Segovia&waypoints=Casa+de+los+Picos,+Segovia|Mirador+de+la+Canaleja,+Segovia|Judería+de+Segovia&travelmode=walking",
+                    actionLabel: "Ruta a pie lista"
+                },
+                {
+                    id: "r2-3",
+                    time: "12:15",
+                    duration: "Café & Patrimonio",
+                    title: "Plaza Mayor, La Dama de las Catedrales & Ponche Segoviano",
+                    tag: "Viral Food",
+                    badgeColor: "bg-[#183A2C] text-[#D9B464]",
+                    desc: "Entrad en la Plaza Mayor para contemplar la <strong>Catedral de Segovia</strong>, la última gran catedral gótica de España. A dos pasos os espera la <strong>Pastelería Limón y Menta</strong>, famosa en redes por servir el mejor <em>Ponche Segoviano</em> (bizcocho, crema y mazapán tostado).",
+                    tip: "Si os animáis, entrad al claustro de la Catedral: es un remanso de paz y piedra dorada.",
+                    googleMaps: "https://www.google.com/maps/dir/?api=1&origin=Catedral+de+Segovia&destination=Pasteleria+Limon+y+Menta,+Segovia&travelmode=walking",
+                    actionLabel: "Catedral → Ponche"
+                },
+                {
+                    id: "r2-4",
+                    time: "14:00",
+                    duration: "Homenaje",
+                    title: "Comida Castellana: El Ritual del Cochinillo Asado",
+                    tag: "Gastronomía Top",
+                    badgeColor: "bg-[#7D2E28] text-white",
+                    desc: "El momento más celebrado de Segovia: ver partir el cochinillo asado en horno de leña con el borde de un plato. Tres templos infalibles: <strong>Restaurante José María</strong> (junto a la Plaza Mayor), <strong>Mesón de Cándido</strong> (junto al Acueducto) o <strong>Restaurante Duque</strong>.",
+                    tip: "Acompañadlo con un tinto de la Ribera del Duero y reservad mesa unos días antes para asegurar sitio.",
+                    googleMaps: "https://www.google.com/maps/search/?api=1&query=Restaurante+Jose+Maria+Segovia",
+                    actionLabel: "Ver José María"
+                },
+                {
+                    id: "r2-5",
+                    time: "16:30",
+                    duration: "Castillo de cuento",
+                    title: "Alcázar de Segovia & Vistas desde la Torre de Juan II",
+                    tag: "Icono Real",
+                    badgeColor: "bg-[#183A2C] text-white",
+                    desc: "Paseo digestivo desde la Plaza Mayor hasta la proa rocosa donde se alza el <strong>Alcázar</strong>, residencia de los Reyes de Castilla que inspiró castillos de cuento. Visitad la Sala de los Reyes, el foso y sus balcones sobre los ríos Eresma y Clamores.",
+                    tip: "Justo en los jardines de la entrada hay bancos con vistas preciosas si no os apetece subir los 152 escalones de la torre.",
+                    googleMaps: "https://www.google.com/maps/dir/?api=1&origin=Plaza+Mayor,+Segovia&destination=Alcazar+de+Segovia&travelmode=walking",
+                    actionLabel: "Paseo al Alcázar"
+                },
+                {
+                    id: "r2-6",
+                    time: "18:00",
+                    duration: "Atardecer de cine",
+                    title: "Mirador de la Pradera de San Marcos (La Foto Viral del Alcázar)",
+                    tag: "Viral TikTok #2",
+                    badgeColor: "bg-[#B68B3A] text-white",
+                    desc: "El secreto mejor guardado de Instagram y TikTok en Segovia: bajad hacia la <strong>Pradera de San Marcos</strong> para contemplar la vista frontal completa del Alcázar emergiendo sobre la roca con la luz dorada del atardecer.",
+                    tip: "Podéis bajar dando un paseo bonito desde el Alcázar o acercaros en coche 5 minutos y ver de paso la iglesia templaria de la Vera Cruz.",
+                    googleMaps: "https://www.google.com/maps/dir/?api=1&origin=Alcazar+de+Segovia&destination=Mirador+de+la+Pradera+de+San+Marcos,+Segovia&travelmode=walking",
+                    actionLabel: "Ruta al Mirador"
+                },
+                {
+                    id: "r2-7",
+                    time: "20:30",
+                    duration: "Noche 2 · Centro",
+                    title: "Cena tranquila y noche en Real Segovia Apartments",
+                    tag: "Hotel 2",
+                    badgeColor: "bg-[#183A2C] text-[#D9B464]",
+                    desc: "Al dormir en <strong>Real Segovia Apartments</strong> (en plena Calle Juan Bravo), disfrutad de Segovia iluminada de noche sin tener que coger el coche: unas tapas o cena ligera junto a la Plaza Mayor y a descansar a dos pasos.",
+                    tip: "Asomaos de noche al Acueducto iluminado antes de subir al apartamento: ¡es mágico y casi sin gente!",
+                    googleMaps: "https://www.google.com/maps/search/?api=1&query=Apartamentos+Real+Segovia,+Calle+Juan+Bravo+32,+Segovia",
+                    actionLabel: "Ir al Apartamento"
+                }
+            ],
+            day3: [
+                {
+                    id: "r3-1",
+                    time: "10:00",
+                    duration: "~55 min",
+                    title: "Desayuno en Segovia & Ruta de Sierra hacia El Escorial",
+                    tag: "Miércoles 27",
+                    badgeColor: "bg-[#183A2C] text-[#D9B464]",
+                    desc: "Desayuno tranquilo junto a <strong>Real Segovia Apartments</strong> (Calle Real / Plaza Mayor), check-out con las maletas al coche y salida desde Segovia hacia <strong>San Lorenzo de El Escorial</strong> cruzando la Sierra de Guadarrama.",
+                    tip: "Hemos ordenado el miércoles 27 para que podáis aprovechar la entrada gratuita de la tarde en el Monasterio (a partir de las 15:00 h).",
+                    googleMaps: "https://www.google.com/maps/dir/?api=1&origin=Apartamentos+Real+Segovia,+Calle+Juan+Bravo+32,+Segovia&destination=Real+Monasterio+de+San+Lorenzo+de+El+Escorial&travelmode=driving",
+                    actionLabel: "GPS a El Escorial"
+                },
+                {
+                    id: "r3-2",
+                    time: "11:15",
+                    duration: "Mañana serena",
+                    title: "Jardines de los Frailes, Lonja y Calle Floridablanca",
+                    tag: "Paseo Señorial",
+                    badgeColor: "bg-[#B68B3A] text-white",
+                    desc: "Empezad disfrutando del entorno exterior gratuito: la impresionante fachada de la Lonja, el paseo tranquilo por los <strong>Jardines de los Frailes</strong> junto al estanque y un café o aperitivo soleado en la histórica calle Floridablanca.",
+                    tip: "Desde los Jardines de los Frailes sale una de las fotos más elegantes de todo el viaje, con la galería de arcos y la sierra.",
+                    googleMaps: "https://www.google.com/maps/dir/?api=1&origin=Real+Monasterio+de+San+Lorenzo+de+El+Escorial&destination=Calle+de+Floridablanca,+San+Lorenzo+de+El+Escorial&waypoints=Jardines+de+los+Frailes,+San+Lorenzo+de+El+Escorial&travelmode=walking",
+                    actionLabel: "Paseo por Jardines"
+                },
+                {
+                    id: "r3-3",
+                    time: "13:00",
+                    duration: "Comida temprana",
+                    title: "Comida de despedida en San Lorenzo de El Escorial",
+                    tag: "Buena Mesa",
+                    badgeColor: "bg-[#183A2C] text-white",
+                    desc: "Comida temprana y relajada en el casco histórico (opciones clásicas: <strong>Charolés</strong>, <strong>Asador del Rey</strong> con vistas al Monasterio o tapeo cuidado por la Plaza de la Constitución) para llegar con margen al pase gratuito de las 15:00.",
+                    tip: "Probad las famosas <em>bizcotelas</em> de El Escorial con el café y acercaos sobre las 14:45 a las taquillas frente a la fachada norte.",
+                    googleMaps: "https://www.google.com/maps/search/?api=1&query=Restaurantes+San+Lorenzo+de+El+Escorial",
+                    actionLabel: "Ver restaurantes"
+                },
+                {
+                    id: "r3-4",
+                    time: "15:00",
+                    duration: "¡Entrada Gratuita!",
+                    title: "Real Monasterio de El Escorial (Pase Gratuito de Miércoles)",
+                    tag: "Gratis Mié 15:00",
+                    badgeColor: "bg-[#7D2E28] text-white",
+                    desc: "La gran maravilla renacentista de Felipe II con <strong>acceso gratuito los miércoles desde las 15:00 h</strong> (ciudadanos de la UE presentando el DNI en taquilla). Imprescindibles: la deslumbrante <strong>Biblioteca Real</strong>, la Basílica, el Panteón de los Reyes y el Patio de los Reyes.",
+                    tip: "El acceso gratuito se recoge directamente en taquilla con DNI (cierra 1 h 15 min antes del cierre). Si prefirierais salir antes hacia Soneja, también podéis entrar por la mañana con tarifa general o reducida (>65 años).",
+                    googleMaps: "https://www.google.com/maps/search/?api=1&query=Real+Monasterio+de+San+Lorenzo+de+El+Escorial",
+                    actionLabel: "Ver Monasterio"
+                },
+                {
+                    id: "r3-5",
+                    time: "17:30",
+                    duration: "~4 h 10 min",
+                    title: "Viaje de vuelta en coche hacia Soneja",
+                    tag: "Vuelta a Casa",
+                    badgeColor: "bg-neutral-800 text-white",
+                    desc: "Tras disfrutar del Monasterio, emprended el regreso directo hacia Soneja con el maletero lleno de recuerdos, buena comida y fotos de tres auténticos Reales Sitios.",
+                    tip: "Pulsad el botón para abrir el regreso directo a casa ya configurado en Google Maps.",
+                    googleMaps: "https://www.google.com/maps/dir/?api=1&origin=San+Lorenzo+de+El+Escorial&destination=Soneja,+Castellon&travelmode=driving",
+                    actionLabel: "GPS vuelta a Soneja"
+                }
+            ]
+        };
+
+        const driveLegsData = {
+            leg1: {
+                duration: "~4 h 20 min",
+                distance: "~415 km",
+                desc: "Carretera cómoda desde Soneja hacia la Sierra de Guadarrama. Ideal parar a mitad de camino a estirar las piernas y tomar un café tranquilo.",
+                maps: "https://www.google.com/maps/dir/?api=1&origin=Soneja,+Castellon&destination=Parador+de+La+Granja&travelmode=driving",
+                cta: "Abrir Soneja → Parador"
+            },
+            leg2: {
+                duration: "15 min",
+                distance: "11 km",
+                desc: "Trayecto cortísimo y recto por la CL-601 desde el Parador hasta el Parking del Acueducto, a 5 minutos a pie de Real Segovia Apartments.",
+                maps: "https://www.google.com/maps/dir/?api=1&origin=Parador+de+La+Granja&destination=Parking+Saba+Acueducto+Segovia&travelmode=driving",
+                cta: "Abrir Parador → Segovia"
+            },
+            leg3: {
+                duration: "~55 min",
+                distance: "63 km",
+                desc: "Trayecto cómodo desde Real Segovia Apartments (Segovia) hasta San Lorenzo de El Escorial cruzando la Sierra de Guadarrama.",
+                maps: "https://www.google.com/maps/dir/?api=1&origin=Apartamentos+Real+Segovia,+Calle+Juan+Bravo+32,+Segovia&destination=Real+Monasterio+de+San+Lorenzo+de+El+Escorial&travelmode=driving",
+                cta: "Abrir Segovia → El Escorial"
+            },
+            leg4: {
+                duration: "~4 h 10 min",
+                distance: "~395 km",
+                desc: "Vuelta cómoda desde San Lorenzo de El Escorial enlazando M-50 y A-3 rumbo directo a Soneja sin tener que rodear por el norte.",
+                maps: "https://www.google.com/maps/dir/?api=1&origin=San+Lorenzo+de+El+Escorial&destination=Soneja,+Castellon&travelmode=driving",
+                cta: "Abrir El Escorial → Soneja"
+            }
+        };
+
+        const parkingData = {
+            granja: {
+                html: "<strong class='text-[#183A2C]'>Garaje del Parador de La Granja:</strong> El propio Parador dispone de aparcamiento privado para huéspedes. Una vez allí, todo el centro y el Palacio se recorren a pie en 5 minutos.",
+                maps: "https://www.google.com/maps/search/?api=1&query=Parador+de+La+Granja",
+                cta: "Abrir Parador de La Granja"
+            },
+            segovia: {
+                html: "<strong class='text-[#183A2C]'>Parking Saba Acueducto o Parking Catedral (Plaza Mayor):</strong> La calle Juan Bravo (donde está <strong>Real Segovia Apartments</strong>) es peatonal. Cualquiera de estos dos parkings subterráneos os deja a unos 5 minutos a pie del apartamento para olvidaros del coche toda la jornada y la noche.",
+                maps: "https://www.google.com/maps/search/?api=1&query=Parking+Saba+Acueducto+Segovia",
+                cta: "GPS al Parking del Acueducto"
+            },
+            escorial: {
+                html: "<strong class='text-[#183A2C]'>Parking Monasterio / Calle Juan de Toledo:</strong> Aparcamiento subterráneo amplio a 3 minutos a pie de la Lonja del Monasterio y de la calle Floridablanca.",
+                maps: "https://www.google.com/maps/search/?api=1&query=Parking+Monasterio+San+Lorenzo+de+El+Escorial",
+                cta: "GPS al Parking del Monasterio"
+            }
+        };
+
+        const spotsData = [
+            {
+                id: 0,
+                name: "Palacio Real de La Granja",
+                type: "granja",
+                badge: "Lun 25 · Real Sitio",
+                img: "https://commons.wikimedia.org/wiki/Special:FilePath/Palacio_Real_de_la_Granja_de_San_Ildefonso_(Segovia).jpg?width=1000",
+                desc: "La joya borbónica de Felipe V al pie de la sierra, con salones señoriales y vistas de ensueño.",
+                gmaps: "https://www.google.com/maps/search/?api=1&query=Palacio+Real+de+La+Granja+de+San+Ildefonso"
+            },
+            {
+                id: 1,
+                name: "Jardines & Fuentes de La Granja",
+                type: "granja",
+                badge: "Lun 25 · Jardines",
+                img: "https://commons.wikimedia.org/wiki/Special:FilePath/Jardines_de_La_Granja_de_San_Ildefonso.jpg?width=1000",
+                desc: "Avenidas arboladas, estanques serenos y esculturas barrocas inspiradas en Versalles.",
+                gmaps: "https://www.google.com/maps/search/?api=1&query=Jardines+de+La+Granja+de+San+Ildefonso"
+            },
+            {
+                id: 2,
+                name: "Acueducto & Postigo del Consuelo",
+                type: "segovia",
+                badge: "Mar 26 · Viral #1",
+                img: "https://commons.wikimedia.org/wiki/Special:FilePath/Acueducto_de_Segovia_(27179424001).jpg?width=1000",
+                desc: "Dos mil años de ingeniería romana; subid al Postigo del Consuelo para la foto más espectacular.",
+                gmaps: "https://www.google.com/maps/search/?api=1&query=Mirador+del+Postigo+del+Consuelo+Segovia"
+            },
+            {
+                id: 3,
+                name: "Alcázar desde San Marcos",
+                type: "segovia",
+                badge: "Mar 26 · Viral #2",
+                img: "https://commons.wikimedia.org/wiki/Special:FilePath/Alcazar_de_Segovia_02.jpg?width=1000",
+                desc: "La silueta de cuento del Alcázar emergiendo sobre la roca al atardecer desde la Pradera.",
+                gmaps: "https://www.google.com/maps/search/?api=1&query=Mirador+de+la+Pradera+de+San+Marcos+Segovia"
+            },
+            {
+                id: 4,
+                name: "Catedral de Segovia",
+                type: "segovia",
+                badge: "Mar 26 · Plaza Mayor",
+                img: "https://commons.wikimedia.org/wiki/Special:FilePath/Catedral,_Segovia,_Espa%C3%B1a,_2024-06-14,_DD_22.jpg?width=1000",
+                desc: "La «Dama de las Catedrales» dominando la Plaza Mayor, ideal para tomar café y Ponche Segoviano.",
+                gmaps: "https://www.google.com/maps/search/?api=1&query=Catedral+de+Segovia"
+            },
+            {
+                id: 5,
+                name: "Monasterio de El Escorial",
+                type: "escorial",
+                badge: "Mié 27 · Gratis 15h",
+                img: "https://commons.wikimedia.org/wiki/Special:FilePath/Real_Monasterio_de_San_Lorenzo_de_El_Escorial_(36612898612).jpg?width=1000",
+                desc: "Granito eterno, la impresionante Biblioteca Real y los Jardines de los Frailes frente a la sierra.",
+                gmaps: "https://www.google.com/maps/search/?api=1&query=Real+Monasterio+de+San+Lorenzo+de+El+Escorial"
+            }
+        ];
+
+        const castilianQuotes = [
+            {
+                text: "Caminante, no hay camino, se hace camino al andar.",
+                context: "Antonio Machado vivió doce años en Segovia, paseando cada tarde junto al río Eresma y los álamos de la sierra.",
+                author: "Antonio Machado",
+                work: "Campos de Castilla"
+            },
+            {
+                text: "El que lee mucho y anda mucho, ve mucho y sabe mucho.",
+                context: "Un lema perfecto para un viaje en coche por tierras llenas de historia, bibliotecas reales y mesas acogedoras.",
+                author: "Miguel de Cervantes",
+                work: "Don Quijote de la Mancha"
+            },
+            {
+                text: "Segovia es una ciudad de piedra dorada que parece suspendida entre la historia y las nubes.",
+                context: "Cualquier paseo por la Calle Real y el mirador del Alcázar confirma por qué cautivó a poetas y pintores.",
+                author: "Inspiración Segoviana",
+                work: "Crónicas de la Sierra"
+            },
+            {
+                text: "Ver la sierra de Guadarrama es ensanchar el pecho y serenar el alma.",
+                context: "Los bosques de Valsaín, La Granja y El Escorial han sido durante siglos el refugio de descanso de reyes y escritores.",
+                author: "Espíritu de la Sierra",
+                work: "Real Sitio de San Ildefonso"
+            },
+            {
+                text: "Viajar sin prisa es el verdadero lujo de quienes saben saborear la vida.",
+                context: "Un brindis por tres días pensados para disfrutar cada parada, cada paisaje y cada sobremesa.",
+                author: "Dedicatoria de Viaje",
+                work: "Para los padres de Ana"
+            }
+        ];
+
+        // Encargos personalizados de Ana según el día seleccionado en el itinerario
+        const anaMissionsData = {
+            day1: {
+                badge: "Encargo Especial de Ana · Lun 25 (La Granja)",
+                desc: "«Mandadnos una foto paseando como reyes por los jardines del Palacio de La Granja (y otra del primer plato de judiones).»",
+                pendingText: "Marcar foto hecha",
+                doneText: "¡Misión Lun 25 cumplida! 📸",
+                toast: "¡Foto de La Granja guardada para Ana! 📸"
+            },
+            day2: {
+                badge: "Encargo Especial de Ana · Mar 26 (Segovia)",
+                desc: "«Disfrutad como reyes y mandadnos una foto brindando en Segovia con el Acueducto de fondo.»",
+                pendingText: "Marcar foto hecha",
+                doneText: "¡Misión Mar 26 cumplida! 📸",
+                toast: "¡Brindis en Segovia guardado para Ana! 📸"
+            },
+            day3: {
+                badge: "Encargo Especial de Ana · Mié 27 (El Escorial)",
+                desc: "«Antes de volver a Soneja, queremos una foto en los Jardines de los Frailes con el Monasterio de El Escorial detrás (¡y avisad al llegar a casa!).»",
+                pendingText: "Marcar foto hecha",
+                doneText: "¡Misión Mié 27 cumplida! 📸",
+                toast: "¡Recuerdo de El Escorial guardado para Ana! 📸"
+            }
+        };
+
+        /* ----------------------------------------------------------------------
+           2. ESTADO CON PERSISTENCIA SEGURA
+           ---------------------------------------------------------------------- */
+        let currentDay = "day1";
+        let activeLightboxSpotId = null;
+        let activeAccordionSpotId = 0;
+        let currentQuoteIndex = 0;
+        let toastTimeout = null;
+
+        function loadSavedSet(key) {
+            try {
+                const raw = localStorage.getItem(key);
+                return new Set(raw ? JSON.parse(raw) : []);
+            } catch {
+                return new Set();
+            }
+        }
+
+        function saveSet(key, setObj) {
+            try {
+                localStorage.setItem(key, JSON.stringify(Array.from(setObj)));
+            } catch {
+                // Ignorar en modo privado
+            }
+        }
+
+        const completedStops = loadSavedSet("rutareal_padres_ana_stops");
+        const completedMissions = loadSavedSet("rutareal_padres_ana_missions");
+
+        /* ----------------------------------------------------------------------
+           3. UTILIDADES UI (ICONOS, TOAST, PORTAPAPELES)
+           ---------------------------------------------------------------------- */
+        function refreshIcons() {
+            try {
+                if (window.lucide && typeof window.lucide.createIcons === "function") {
+                    window.lucide.createIcons();
+                }
+            } catch (err) {
+                console.warn("Error inicializando iconos:", err);
+            }
+        }
+
+        function showToast(message) {
+            const toast = document.getElementById("toast");
+            const msgEl = document.getElementById("toast-message");
+            if (!toast || !msgEl) return;
+
+            msgEl.textContent = message;
+            toast.classList.remove("opacity-0", "translate-y-4");
+            toast.classList.add("opacity-100", "translate-y-0");
+
+            if (toastTimeout) clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.remove("opacity-100", "translate-y-0");
+                toast.classList.add("opacity-0", "translate-y-4");
+            }, 2600);
+        }
+
+        function copyText(text, successMsg) {
+            try {
+                const tempInput = document.createElement("textarea");
+                tempInput.value = text;
+                tempInput.setAttribute("readonly", "");
+                tempInput.style.position = "fixed";
+                tempInput.style.opacity = "0";
+                document.body.appendChild(tempInput);
+                tempInput.select();
+                tempInput.setSelectionRange(0, 99999);
+                document.execCommand("copy");
+                document.body.removeChild(tempInput);
+                showToast(successMsg || "Copiado al portapapeles");
+            } catch {
+                showToast("No se pudo copiar automáticamente");
+            }
+        }
+
+        /* ----------------------------------------------------------------------
+           4. MENÚ MÓVIL, LIBRO DE RUTA Y APARCAMIENTOS
+           ---------------------------------------------------------------------- */
+        function toggleMobileMenu() {
+            const menu = document.getElementById("mobile-menu");
+            const btn = document.getElementById("mobile-menu-btn");
+            if (!menu || !btn) return;
+            const isHidden = menu.classList.toggle("hidden");
+            btn.setAttribute("aria-expanded", String(!isHidden));
+        }
+
+        function closeMobileMenu() {
+            const menu = document.getElementById("mobile-menu");
+            const btn = document.getElementById("mobile-menu-btn");
+            if (!menu || !btn) return;
+            menu.classList.add("hidden");
+            btn.setAttribute("aria-expanded", "false");
+        }
+
+        function selectDriveLeg(legKey) {
+            const leg = driveLegsData[legKey];
+            if (!leg) return;
+
+            document.querySelectorAll(".leg-btn").forEach(btn => {
+                const active = btn.dataset.leg === legKey;
+                btn.classList.toggle("bg-[#B68B3A]", active);
+                btn.classList.toggle("text-white", active);
+                btn.classList.toggle("font-bold", active);
+                btn.classList.toggle("bg-white/10", !active);
+                btn.classList.toggle("text-white/85", !active);
+                btn.classList.toggle("font-semibold", !active);
+            });
+
+            const durEl = document.getElementById("leg-duration");
+            const distEl = document.getElementById("leg-distance");
+            const descEl = document.getElementById("leg-desc");
+            const linkEl = document.getElementById("leg-maps-link");
+            const ctaEl = document.getElementById("leg-cta");
+
+            if (durEl) durEl.textContent = leg.duration;
+            if (distEl) distEl.textContent = leg.distance;
+            if (descEl) descEl.textContent = leg.desc;
+            if (linkEl) linkEl.href = leg.maps;
+            if (ctaEl) ctaEl.textContent = leg.cta;
+        }
+
+        function selectParking(cityKey) {
+            const data = parkingData[cityKey];
+            if (!data) return;
+
+            document.querySelectorAll(".park-pill").forEach(btn => {
+                const active = btn.dataset.park === cityKey;
+                btn.classList.toggle("bg-[#183A2C]", active);
+                btn.classList.toggle("border-[#183A2C]", active);
+                btn.classList.toggle("text-white", active);
+                btn.classList.toggle("shadow-sm", active);
+                btn.classList.toggle("bg-white", !active);
+                btn.classList.toggle("border-[#183A2C]/20", !active);
+                btn.classList.toggle("text-[#183A2C]", !active);
+            });
+
+            const box = document.getElementById("parking-info-box");
+            const link = document.getElementById("parking-maps-link");
+            const cta = document.getElementById("parking-cta");
+
+            if (box) box.innerHTML = data.html;
+            if (link) link.href = data.maps;
+            if (cta) cta.textContent = data.cta;
+        }
+
+        /* ----------------------------------------------------------------------
+           5. ITINERARIO INTERACTIVO DE 3 DÍAS
+           ---------------------------------------------------------------------- */
+        function updateDayProgress() {
+            const items = itineraryData[currentDay] || [];
+            const doneCount = items.filter(item => completedStops.has(item.id)).length;
+            const total = items.length;
+            const pct = total > 0 ? Math.round((doneCount / total) * 100) : 0;
+
+            const label = document.getElementById("day-progress-label");
+            const bar = document.getElementById("day-progress-bar");
+            if (label) {
+                label.textContent = doneCount === total && total > 0
+                    ? `¡Jornada completada! (${doneCount}/${total})`
+                    : `${doneCount} de ${total} paradas completadas`;
+            }
+            if (bar) {
+                bar.style.width = `${pct}%`;
+            }
+        }
+
+        function toggleStopCompleted(stopId) {
+            if (completedStops.has(stopId)) {
+                completedStops.delete(stopId);
+            } else {
+                completedStops.add(stopId);
+                showToast("¡Parada marcada como disfrutada!");
+            }
+            saveSet("rutareal_padres_ana_stops", completedStops);
+            switchDay(currentDay, true);
+        }
+
+        function switchDay(dayKey, skipAnimation = false) {
+            try {
+                currentDay = dayKey;
+                const items = itineraryData[dayKey];
+                const container = document.getElementById("timeline-container");
+                if (!items || !container) return;
+
+                document.querySelectorAll(".tab-btn").forEach(btn => {
+                    btn.classList.remove("active");
+                    btn.setAttribute("aria-selected", "false");
+                });
+                const activeBtn = document.getElementById(`btn-${dayKey}`);
+                if (activeBtn) {
+                    activeBtn.classList.add("active");
+                    activeBtn.setAttribute("aria-selected", "true");
+                }
+
+                container.innerHTML = items.map((item, index) => {
+                    const isDone = completedStops.has(item.id);
+                    return `
+                        <div class="relative ${skipAnimation ? "" : "animate-stagger"}" style="${skipAnimation ? "" : `animation-delay: ${index * 60}ms`}">
+                            <!-- Botón de hito -->
+                            <button type="button"
+                                    onclick="toggleStopCompleted('${item.id}')"
+                                    aria-label="${isDone ? "Desmarcar" : "Marcar"} ${item.title}"
+                                    title="${isDone ? "Completada (toca para desmarcar)" : "Marcar parada como completada"}"
+                                    class="absolute -left-12 sm:-left-14 top-6 w-10 h-10 rounded-full border-[3px] flex items-center justify-center transition-all cursor-pointer z-10 ${
+                                        isDone
+                                            ? "bg-[#183A2C] border-[#D9B464] text-[#D9B464] shadow-md"
+                                            : "bg-[#FDFBF7] border-[#B68B3A] text-[#183A2C] hover:bg-[#183A2C] hover:text-[#D9B464]"
+                                    }">
+                                ${isDone
+                                    ? '<i data-lucide="check" class="w-4 h-4 stroke-[3]"></i>'
+                                    : `<span class="font-mono-data text-xs font-bold">${index + 1}</span>`
+                                }
+                            </button>
+
+                            <article class="royal-card rounded-3xl p-5 sm:p-7 flex flex-col lg:flex-row gap-5 lg:items-start ${isDone ? "stop-completed" : ""}">
+                                <!-- Columna Hora & Etiqueta -->
+                                <div class="flex lg:flex-col items-center lg:items-start justify-between lg:w-36 shrink-0 gap-2">
+                                    <div>
+                                        <span class="font-royal text-2xl sm:text-3xl font-bold text-[#183A2C] block">${item.time}</span>
+                                        <span class="font-mono-data text-[10px] uppercase tracking-wider text-neutral-500">${item.duration}</span>
+                                    </div>
+                                    <span class="font-mono-data text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full ${item.badgeColor}">${item.tag}</span>
+                                </div>
+
+                                <!-- Contenido -->
+                                <div class="flex-1">
+                                    <h3 class="stop-title font-royal text-lg sm:text-xl font-bold text-[#183A2C] leading-snug">${item.title}</h3>
+                                    <p class="text-sm sm:text-base text-neutral-700 mt-1.5 leading-relaxed">${item.desc}</p>
+                                    <div class="mt-3.5 inline-flex items-start gap-2 bg-[#F6EFE1] border border-[#B68B3A]/40 rounded-2xl px-3.5 py-2.5 text-xs text-neutral-800 leading-relaxed">
+                                        <i data-lucide="sparkles" class="w-4 h-4 shrink-0 text-[#B68B3A] mt-0.5"></i>
+                                        <span><strong>Consejo:</strong> ${item.tip}</span>
+                                    </div>
+                                </div>
+
+                                <!-- Botón directo a Google Maps -->
+                                <div class="flex flex-row lg:flex-col gap-2 shrink-0 w-full lg:w-44">
+                                    <a href="${item.googleMaps}" target="_blank" rel="noopener noreferrer"
+                                       class="flex-1 inline-flex items-center justify-center gap-1.5 px-4 py-3 rounded-xl bg-[#183A2C] text-[#FDFBF7] text-xs font-semibold hover:bg-[#7D2E28] transition-colors shadow-sm">
+                                        <i data-lucide="navigation" class="w-3.5 h-3.5 text-[#D9B464]"></i>
+                                        <span>${item.actionLabel}</span>
+                                    </a>
+                                </div>
+                            </article>
+                        </div>
+                    `;
+                }).join("");
+
+                updateDayProgress();
+                renderPhotoMission();
+                refreshIcons();
+            } catch (err) {
+                console.error("Error renderizando itinerario:", err);
+            }
+        }
+
+        /* ----------------------------------------------------------------------
+           6. ENCARGO DE ANA (PERSONALIZADO PARA CADA DÍA)
+           ---------------------------------------------------------------------- */
+        function renderPhotoMission() {
+            const mission = anaMissionsData[currentDay] || anaMissionsData.day1;
+            const isDone = completedMissions.has(currentDay);
+
+            const badge = document.getElementById("photo-mission-badge");
+            const desc = document.getElementById("photo-mission-desc");
+            const btn = document.getElementById("photo-mission-btn");
+            const txt = document.getElementById("photo-mission-text");
+            if (!btn || !txt) return;
+
+            if (badge) badge.textContent = mission.badge;
+            if (desc) desc.textContent = mission.desc;
+
+            if (isDone) {
+                btn.classList.remove("bg-[#183A2C]", "hover:bg-[#7D2E28]");
+                btn.classList.add("bg-[#B68B3A]", "hover:bg-[#99722C]");
+                txt.textContent = mission.doneText;
+            } else {
+                btn.classList.remove("bg-[#B68B3A]", "hover:bg-[#99722C]");
+                btn.classList.add("bg-[#183A2C]", "hover:bg-[#7D2E28]");
+                txt.textContent = mission.pendingText;
+            }
+        }
+
+        function togglePhotoMission() {
+            const mission = anaMissionsData[currentDay] || anaMissionsData.day1;
+            if (completedMissions.has(currentDay)) {
+                completedMissions.delete(currentDay);
+            } else {
+                completedMissions.add(currentDay);
+                showToast(mission.toast);
+            }
+            saveSet("rutareal_padres_ana_missions", completedMissions);
+            renderPhotoMission();
+        }
+
+        /* ----------------------------------------------------------------------
+           7. GALERÍA ACORDEÓN DE RINCONES & LIGHTBOX
+           ---------------------------------------------------------------------- */
+        function activateAccordionSpot(spotId) {
+            activeAccordionSpotId = spotId;
+            document.querySelectorAll(".accordion-panel").forEach(panel => {
+                const isActive = Number(panel.dataset.spotId) === spotId;
+                panel.classList.toggle("is-active", isActive);
+                panel.setAttribute("aria-expanded", String(isActive));
+            });
+        }
+
+        function renderSpots(filter = "all") {
+            try {
+                const grid = document.getElementById("spots-grid");
+                if (!grid) return;
+
+                document.querySelectorAll(".spot-filter-btn").forEach(btn => {
+                    btn.classList.toggle("active", btn.dataset.filter === filter);
+                });
+
+                const filtered = filter === "all"
+                    ? spotsData
+                    : spotsData.filter(spot => spot.type === filter);
+
+                if (filtered.length > 0 && !filtered.some(s => s.id === activeAccordionSpotId)) {
+                    activeAccordionSpotId = filtered[0].id;
+                }
+
+                grid.innerHTML = filtered.map((spot, index) => {
+                    const isActive = spot.id === activeAccordionSpotId;
+                    const numLabel = String(index + 1).padStart(2, "0");
+
+                    return `
+                        <article data-spot-id="${spot.id}"
+                                 role="button"
+                                 tabindex="0"
+                                 aria-expanded="${isActive}"
+                                 aria-label="Ver detalles de ${spot.name}"
+                                 onclick="activateAccordionSpot(${spot.id})"
+                                 onkeydown="if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); activateAccordionSpot(${spot.id}); }"
+                                 class="accordion-panel ${isActive ? "is-active" : ""} animate-stagger"
+                                 style="animation-delay: ${index * 55}ms">
+
+                            <!-- VISTA PLEGADA (lomo vertical en escritorio / barra horizontal en móvil) -->
+                            <div class="panel-collapsed-ui relative w-full h-full flex-row md:flex-col items-center justify-between px-4 py-3 md:py-6 md:px-3">
+                                <img src="${spot.img}" alt="" aria-hidden="true"
+                                     class="collapsed-bg-img absolute inset-0 w-full h-full object-cover"
+                                     onerror="this.onerror=null;this.src='https://placehold.co/900x600/183A2C/FDFBF7?text=RUTA+REAL'">
+                                <div class="collapsed-scrim absolute inset-0"></div>
+
+                                <span class="relative z-10 w-8 h-8 rounded-full bg-[#12261C] border border-[#E8C170]/70 text-[#E8C170] font-mono-data text-[11px] font-bold flex items-center justify-center shrink-0 shadow">
+                                    ${numLabel}
+                                </span>
+
+                                <div class="relative z-10 flex-1 md:flex-none px-3 md:px-0 min-w-0">
+                                    <span class="block md:hidden font-mono-data text-[10px] uppercase tracking-widest text-[#E8C170] truncate">${spot.badge}</span>
+                                    <h3 class="accordion-vertical-title font-royal font-bold text-sm sm:text-base md:text-lg text-white tracking-wider truncate md:whitespace-nowrap drop-shadow-[0_2px_6px_rgba(0,0,0,0.85)]">
+                                        ${spot.name}
+                                    </h3>
+                                </div>
+
+                                <span class="relative z-10 md:hidden w-8 h-8 rounded-full bg-white/15 text-white flex items-center justify-center shrink-0">
+                                    <i data-lucide="plus" class="w-4 h-4"></i>
+                                </span>
+                            </div>
+
+                            <!-- VISTA DESPLEGADA (2 zonas limpias: foto arriba + bloque de texto sólido abajo) -->
+                            <div class="panel-expanded-ui w-full h-full flex-col">
+                                <!-- Zona superior: Fotografía limpia sin texto encima -->
+                                <div class="relative h-52 md:h-[58%] w-full overflow-hidden shrink-0 cursor-zoom-in"
+                                     onclick="event.stopPropagation(); openLightboxById(${spot.id})">
+                                    <img src="${spot.img}" alt="${spot.name}"
+                                         class="w-full h-full object-cover transition-transform duration-700 hover:scale-105"
+                                         onerror="this.onerror=null;this.src='https://placehold.co/900x600/183A2C/FDFBF7?text=RUTA+REAL'">
+                                    <span class="absolute top-3.5 left-3.5 font-mono-data text-[10px] font-bold uppercase tracking-widest bg-[#12261C]/95 text-[#E8C170] border border-[#C59B43]/50 px-3 py-1 rounded-full shadow">
+                                        ${spot.badge}
+                                    </span>
+                                    <button type="button"
+                                            onclick="event.stopPropagation(); openLightboxById(${spot.id})"
+                                            aria-label="Ampliar foto de ${spot.name}"
+                                            class="absolute top-3.5 right-3.5 w-10 h-10 rounded-full bg-[#FDFBF7]/95 hover:bg-[#B68B3A] text-[#183A2C] hover:text-white flex items-center justify-center transition-colors shadow-lg cursor-pointer">
+                                        <i data-lucide="zoom-in" class="w-4 h-4"></i>
+                                    </button>
+                                </div>
+
+                                <!-- Zona inferior: Panel sólido verde ciprés oscuro con contraste total -->
+                                <div class="flex-1 bg-[#12261C] border-t border-[#C59B43]/45 p-5 sm:p-6 flex flex-col justify-between gap-4">
+                                    <div>
+                                        <h3 class="font-royal font-bold text-xl sm:text-2xl text-[#FFFDF8] leading-snug">
+                                            ${spot.name}
+                                        </h3>
+                                        <p class="text-xs sm:text-sm text-[#E9E2D3] mt-1.5 leading-relaxed">
+                                            ${spot.desc}
+                                        </p>
+                                    </div>
+
+                                    <div class="flex flex-wrap items-center gap-2.5">
+                                        <a href="${spot.gmaps}"
+                                           target="_blank"
+                                           rel="noopener noreferrer"
+                                           onclick="event.stopPropagation()"
+                                           class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#C59B43] hover:bg-[#B68B3A] text-[#10241A] text-xs font-extrabold tracking-wide transition-colors shadow-md">
+                                            <i data-lucide="map-pin" class="w-3.5 h-3.5"></i>
+                                            <span>Ver en Google Maps</span>
+                                        </a>
+                                        <button type="button"
+                                                onclick="event.stopPropagation(); openLightboxById(${spot.id})"
+                                                class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-[#FFFDF8] border border-white/20 text-xs font-semibold transition-colors cursor-pointer">
+                                            <i data-lucide="maximize-2" class="w-3.5 h-3.5 text-[#E8C170]"></i>
+                                            <span>Ampliar foto</span>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </article>
+                    `;
+                }).join("");
+
+                refreshIcons();
+            } catch (err) {
+                console.error("Error renderizando rincones:", err);
+            }
+        }
+
+        function openLightboxById(spotId) {
+            const spot = spotsData.find(s => s.id === spotId);
+            if (!spot) return;
+
+            activeLightboxSpotId = spotId;
+            const lb = document.getElementById("lightbox");
+            const img = document.getElementById("lightbox-img");
+            const badge = document.getElementById("lightbox-badge");
+            const title = document.getElementById("lightbox-title");
+            const desc = document.getElementById("lightbox-desc");
+            const link = document.getElementById("lightbox-link");
+
+            if (!lb || !img || !title || !desc || !link) return;
+
+            img.src = spot.img;
+            img.alt = spot.name;
+            if (badge) badge.textContent = spot.badge;
+            title.textContent = spot.name;
+            desc.textContent = spot.desc;
+            link.href = spot.gmaps;
+
+            lb.classList.remove("hidden");
+            lb.classList.add("flex");
+            requestAnimationFrame(() => {
+                lb.classList.remove("opacity-0");
+                lb.classList.add("active");
+            });
+            document.body.style.overflow = "hidden";
+        }
+
+        function navigateLightbox(step) {
+            if (activeLightboxSpotId === null) return;
+            const idx = spotsData.findIndex(s => s.id === activeLightboxSpotId);
+            if (idx === -1) return;
+            const nextIdx = (idx + step + spotsData.length) % spotsData.length;
+            openLightboxById(spotsData[nextIdx].id);
+        }
+
+        function closeLightbox() {
+            const lb = document.getElementById("lightbox");
+            if (!lb || lb.classList.contains("hidden")) return;
+
+            activeLightboxSpotId = null;
+            lb.classList.add("opacity-0");
+            lb.classList.remove("active");
+            setTimeout(() => {
+                lb.classList.add("hidden");
+                lb.classList.remove("flex");
+                document.body.style.overflow = "";
+            }, 260);
+        }
+
+        /* ----------------------------------------------------------------------
+           8. CITAS DE CASTILLA
+           ---------------------------------------------------------------------- */
+        function renderCastilianQuote(index, animate = false) {
+            const quote = castilianQuotes[index];
+            if (!quote) return;
+
+            currentQuoteIndex = index;
+
+            const stage = document.getElementById("quote-stage");
+            const textEl = document.getElementById("quote-text");
+            const ctxEl = document.getElementById("quote-context");
+            const authorEl = document.getElementById("quote-author");
+            const workEl = document.getElementById("quote-work");
+            const counterEl = document.getElementById("quote-counter");
+            const dotsEl = document.getElementById("quote-dots");
+
+            const applyContent = () => {
+                if (textEl) textEl.textContent = quote.text;
+                if (ctxEl) ctxEl.textContent = quote.context;
+                if (authorEl) authorEl.textContent = quote.author;
+                if (workEl) workEl.textContent = `• ${quote.work}`;
+                if (counterEl) {
+                    const num = String(index + 1).padStart(2, "0");
+                    const total = String(castilianQuotes.length).padStart(2, "0");
+                    counterEl.textContent = `${num} / ${total}`;
+                }
+                if (dotsEl) {
+                    dotsEl.innerHTML = castilianQuotes.map((_, i) => `
+                        <button type="button"
+                                role="tab"
+                                aria-selected="${i === index}"
+                                aria-label="Ver cita ${i + 1}"
+                                onclick="goToQuote(${i})"
+                                class="h-2 rounded-full transition-all cursor-pointer ${
+                                    i === index ? "w-8 bg-[#D9B464]" : "w-2 bg-white/25 hover:bg-white/50"
+                                }">
+                        </button>
+                    `).join("");
+                }
+                if (stage && animate) {
+                    stage.classList.remove("opacity-0");
+                }
+            };
+
+            if (stage && animate) {
+                stage.classList.add("opacity-0");
+                setTimeout(applyContent, 180);
+            } else {
+                applyContent();
+            }
+        }
+
+        function changeQuote(step) {
+            const nextIndex = (currentQuoteIndex + step + castilianQuotes.length) % castilianQuotes.length;
+            renderCastilianQuote(nextIndex, true);
+        }
+
+        function goToQuote(index) {
+            if (index === currentQuoteIndex) return;
+            renderCastilianQuote(index, true);
+        }
+
+        /* ----------------------------------------------------------------------
+           9. SELECTOR DE PORTADA (ACUEDUCTO / ALCÁZAR)
+           ---------------------------------------------------------------------- */
+        const heroCovers = {
+            acueducto: {
+                src: "https://commons.wikimedia.org/wiki/Special:FilePath/Acueducto_de_Segovia_(27179424001).jpg?width=1920",
+                alt: "Acueducto de Segovia — Portada Ruta Real"
+            },
+            alcazar: {
+                src: "https://commons.wikimedia.org/wiki/Special:FilePath/Alcazar_de_Segovia_02.jpg?width=1920",
+                alt: "Alcázar de Segovia — Portada Ruta Real"
+            }
+        };
+
+        function setHeroCover(coverKey) {
+            const cover = heroCovers[coverKey];
+            const imgEl = document.getElementById("hero-bg-img");
+            const btnAcu = document.getElementById("cover-btn-acueducto");
+            const btnAlc = document.getElementById("cover-btn-alcazar");
+            if (!cover || !imgEl) return;
+
+            imgEl.classList.add("opacity-40");
+            setTimeout(() => {
+                imgEl.src = cover.src;
+                imgEl.alt = cover.alt;
+                imgEl.classList.remove("opacity-40");
+            }, 180);
+
+            if (btnAcu && btnAlc) {
+                const isAcu = coverKey === "acueducto";
+                btnAcu.classList.toggle("bg-[#B68B3A]", isAcu);
+                btnAcu.classList.toggle("text-white", isAcu);
+                btnAcu.classList.toggle("font-bold", isAcu);
+                btnAcu.classList.toggle("text-white/80", !isAcu);
+
+                btnAlc.classList.toggle("bg-[#B68B3A]", !isAcu);
+                btnAlc.classList.toggle("text-white", !isAcu);
+                btnAlc.classList.toggle("font-bold", !isAcu);
+                btnAlc.classList.toggle("text-white/80", isAcu);
+            }
+        }
+
+        /* ----------------------------------------------------------------------
+           10. INICIALIZACIÓN GLOBAL
+           ---------------------------------------------------------------------- */
+        window.addEventListener("DOMContentLoaded", () => {
+            switchDay("day1");
+            selectDriveLeg("leg1");
+            selectParking("granja");
+            renderPhotoMission();
+            renderSpots("all");
+            renderCastilianQuote(0);
+            refreshIcons();
+
+            // Atajos de teclado en el Lightbox
+            document.addEventListener("keydown", (event) => {
+                if (activeLightboxSpotId === null) return;
+                if (event.key === "Escape") closeLightbox();
+                if (event.key === "ArrowRight") navigateLightbox(1);
+                if (event.key === "ArrowLeft") navigateLightbox(-1);
+            });
+
+            // Revelado progresivo seguro
+            const revealEls = document.querySelectorAll(".reveal");
+            const revealVisibleInViewport = () => {
+                const viewH = window.innerHeight || document.documentElement.clientHeight;
+                revealEls.forEach(el => {
+                    if (el.classList.contains("is-visible")) return;
+                    const rect = el.getBoundingClientRect();
+                    if (rect.top <= viewH + 80) {
+                        el.classList.add("is-visible");
+                    }
+                });
+            };
+
+            if ("IntersectionObserver" in window) {
+                const observer = new IntersectionObserver((entries, obs) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add("is-visible");
+                            obs.unobserve(entry.target);
+                        }
+                    });
+                }, { threshold: 0, rootMargin: "0px 0px 80px 0px" });
+
+                revealEls.forEach(el => observer.observe(el));
+            } else {
+                revealEls.forEach(el => el.classList.add("is-visible"));
+            }
+
+            revealVisibleInViewport();
+            window.addEventListener("scroll", revealVisibleInViewport, { passive: true });
+
+            // Progreso de lectura + Parallax sutil de la portada
+            const progressBar = document.getElementById("scroll-progress");
+            const heroBgWrap = document.getElementById("hero-bg-wrap");
+
+            window.addEventListener("scroll", () => {
+                const scrollTop = window.scrollY;
+                const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+                const pct = docHeight > 0 ? Math.min(100, (scrollTop / docHeight) * 100) : 0;
+
+                if (progressBar) {
+                    progressBar.style.width = `${pct}%`;
+                }
+
+                if (heroBgWrap && scrollTop < 1000) {
+                    heroBgWrap.style.transform = `translateY(${scrollTop * 0.22}px)`;
+                }
+            }, { passive: true });
+        });
+    </script>
+</body>
+</html>
